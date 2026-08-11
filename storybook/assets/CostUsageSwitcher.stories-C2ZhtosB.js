@@ -1,0 +1,11 @@
+import{n as e}from"./rolldown-runtime-CsOFd3vK.js";import{t}from"./react-Z7gd5LxR.js";import{o as n}from"./iframe-BNXSiZRh.js";import{n as r,t as i}from"./CostUsageSwitcher-V-tl800o.js";function a({initial:e=`cost`}){let[t,n]=(0,s.useState)(e);return(0,o.jsx)(i,{value:t,onChange:n})}var o,s,c,l,u,d,f;function p(){return(p=e((()=>{o=n(),s=t(),r(),c={title:`Atoms/Segmented Switcher`,component:i,parameters:{layout:`padded`,docs:{description:{component:'Two-segment Cost/Usage switcher from the anomaly alert form, mapped to Figma **"time frame and interval"** (1:13387), switcher 1:13388. A fixed 128×34 control of two 64px segments: the active segment gets `#eff8ff` fill, a full 1px `#1570ef` border and blue text (it also draws the shared middle edge); the inactive one stays white with a `#d0d5dd` border and `#101828` text. Labels are Helvetica Neue Medium 12/20; the control is fully controlled via `value` / `onChange` and exposes `aria-pressed` per segment.'}}},argTypes:{value:{control:`inline-radio`,options:[`cost`,`usage`]},onChange:{control:!1}},args:{value:`cost`,onChange:()=>{}}},l={render:()=>(0,o.jsx)(a,{})},u={args:{value:`cost`}},d={args:{value:`usage`}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  render: () => <SwitcherDemo />
+}`,...l.parameters?.docs?.source},description:{story:`Stateful demo — click a segment to move the active (blue) state.`,...l.parameters?.docs?.description}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  args: {
+    value: "cost"
+  }
+}`,...u.parameters?.docs?.source},description:{story:`Static controlled state: Cost segment active.`,...u.parameters?.docs?.description}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: {
+    value: "usage"
+  }
+}`,...d.parameters?.docs?.source},description:{story:`Static controlled state: Usage segment active.`,...d.parameters?.docs?.description}}},f=[`Interactive`,`CostActive`,`UsageActive`]})))()}p();export{u as CostActive,l as Interactive,d as UsageActive,f as __namedExportsOrder,c as default};

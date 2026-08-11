@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-CsOFd3vK.js";import{o as t}from"./iframe-BNXSiZRh.js";import{n,r,t as i}from"./Toast-hAr2ux8S.js";import{n as a,t as o}from"./FolderMenu-KVOmuO3x.js";var s,c,l,u,d;function f(){return(f=e((()=>{s=t(),a(),n(),c=[`Folder name`,`Marketing`,`Platform team`,`Data engineering`,`FinOps squad`,`Shared dashboards`,`Archive`],l={title:`Organisms/Folder Menu`,component:o,parameters:{docs:{description:{component:'Folder picker popover — Figma "Menu" (0:75885): a 350px card with a search input, a scrollable folder list and a separator + secondary "New folder" action. The search filters the list live as you type; folder rows fire `onSelect(name)` and the button fires `onNewFolder` (both wired to toasts here for demo). In the product it is a dropdown anchored to the "Folders" Select on the Virtual Tags screen — opened on click, left-aligned, 8px below the trigger — never statically overlaid on the table.'}}},decorators:[e=>(0,s.jsxs)(s.Fragment,{children:[(0,s.jsx)(e,{}),(0,s.jsx)(i,{})]})]},u={args:{folders:c,onSelect:e=>r(`Selected "${e}"`),onNewFolder:()=>r(`New folder created`)}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  args: {
+    folders: FOLDERS,
+    onSelect: (name: string) => showToast(\`Selected "\${name}"\`),
+    onNewFolder: () => showToast("New folder created")
+  }
+}`,...u.parameters?.docs?.source}}},d=[`Default`]})))()}f();export{u as Default,d as __namedExportsOrder,l as default};

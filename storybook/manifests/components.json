@@ -1,0 +1,3086 @@
+{
+  "v": 0,
+  "components": {
+    "design-system-welcome": {
+      "id": "design-system-welcome",
+      "name": "Welcome",
+      "path": "./src/design-system/Intro.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n   6 |  */\n   7 |\n>  8 | const meta = {\n     | ^\n   9 |   title: \"Design System/Welcome\",\n  10 |   parameters: {\n  11 |     layout: \"padded\",\n\n./src/design-system/Intro.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\n\n/**\n * Design System / Welcome — the front door of the Finout workshop design system.\n * Explains the atomic structure and how tokens flow from Figma into components.\n */\n\nconst meta = {\n  title: \"Design System/Welcome\",\n  parameters: {\n    layout: \"padded\",\n    docs: {\n      description: {\n        component:\n          \"Welcome page for the Finout workshop design system. It explains the atomic structure (Foundations → Atoms → Molecules → Organisms → Screens), shows one concrete composition example, and describes how design tokens flow from Figma variables into components.\",\n      },\n    },\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nconst LEVELS: { level: string; means: string; examples: string }[] = [\n  {\n    level: \"Foundations\",\n    means: \"The raw design decisions — not components, but the values everything is built from.\",\n    examples: \"Colors, typography, spacing, radius, shadows, icons\",\n  },\n  {\n    level: \"Atoms\",\n    means: \"The smallest usable UI pieces. One job each, no layout opinions.\",\n    examples: \"Button, Badge, Avatar, SearchInput, Select\",\n  },\n  {\n    level: \"Molecules\",\n    means: \"A few atoms composed into one meaningful unit.\",\n    examples: \"KPI card, table row, filter bar, folder menu\",\n  },\n  {\n    level: \"Organisms\",\n    means: \"Large, self-contained sections of a page.\",\n    examples: \"Sidebar, top navigation, full data table, chart widget\",\n  },\n  {\n    level: \"Screens\",\n    means: \"Complete pages assembled from organisms — the 1:1 Figma rebuilds.\",\n    examples: \"Home, Virtual Tags, Anomalies, MegaBill, Create Anomaly\",\n  },\n];\n\nconst FLOW_STEPS: { step: string; detail: string }[] = [\n  { step: \"Figma variables\", detail: \"Designers define tokens in the Figma file (lhnXVSWU3CbI8QP3BKE0bx)\" },\n  { step: \"globals.css @theme\", detail: \"Each token becomes a CSS variable — the single source of truth in code\" },\n  { step: \"Tailwind classes\", detail: \"Tailwind v4 turns every @theme token into a utility class automatically\" },\n  { step: \"Components\", detail: \"Components use only those classes — never hard-coded values\" },\n];\n\nfunction WelcomePage() {\n  return (\n    <div\n      className=\"mx-auto max-w-[880px] font-sans text-text-primary\"\n      style={{ fontFamily: \"var(--font-sans)\" }}\n    >\n      {/* Hero */}\n      <div\n        className=\"rounded-xl px-[32px] py-[28px] text-text-inverse\"\n        style={{ background: \"var(--color-neutral-500)\" }}\n      >\n        <div className=\"text-xs font-medium uppercase tracking-[0.08em]\" style={{ color: \"var(--color-icon-brand)\" }}>\n          Finout Workshop\n        </div>\n        <h1 className=\"mt-[8px] text-[28px] font-medium leading-[36px]\">Finout Design System</h1>\n        <p className=\"mt-[8px] max-w-[600px] text-sm\" style={{ color: \"var(--color-neutral-200)\" }}>\n          A teaching design system: a 1:1 rebuild of five Finout screens, decomposed into tokens and\n          components so you can see exactly how a real FinOps product is put together.\n        </p>\n      </div>\n\n      {/* Atomic structure */}\n      <h2 className=\"mt-[32px] text-[18px] font-medium leading-[26px]\">The atomic structure</h2>\n      <p className=\"mt-[8px] text-sm text-text-secondary\">\n        The Storybook sidebar is ordered from smallest to largest. Every level is built only from the\n        levels below it — that constraint is what keeps the system consistent.\n      </p>\n      <div className=\"mt-[16px] flex flex-col gap-[8px]\">\n        {LEVELS.map((row, i) => (\n          <div\n            key={row.level}\n            className=\"flex items-start gap-[16px] rounded-md border px-[16px] py-[12px]\"\n            style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n          >\n            <div\n              className=\"flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full text-xs font-medium\"\n              style={{ background: \"var(--color-blue-50)\", color: \"var(--color-text-link)\" }}\n            >\n              {i + 1}\n            </div>\n            <div className=\"min-w-0\">\n              <div className=\"text-sm font-medium\">{row.level}</div>\n              <div className=\"mt-[2px] text-sm text-text-secondary\">{row.means}</div>\n              <div className=\"mt-[2px] text-xs text-text-tertiary\">e.g. {row.examples}</div>\n            </div>\n          </div>\n        ))}\n      </div>\n\n      {/* Composition example */}\n      <h2 className=\"mt-[32px] text-[18px] font-medium leading-[26px]\">One example of composition</h2>\n      <p className=\"mt-[8px] text-sm text-text-secondary\">\n        The same piece of UI, moving up the ladder — an atom becomes part of a molecule, which becomes\n        part of a screen:\n      </p>\n      <div\n        className=\"mt-[16px] flex flex-wrap items-center gap-[12px] rounded-xl border p-[24px]\"\n        style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n      >\n        {[\n          { tag: \"Atom\", label: \"Button\", note: '\"View report\" action' },\n          { tag: \"Molecule\", label: \"KpiCard\", note: \"value + trend badge + Button\" },\n          { tag: \"Screen\", label: \"Home\", note: \"a row of equal-width KpiCards\" },\n        ].map((item, i, arr) => (\n          <div key={item.label} className=\"flex items-center gap-[12px]\">\n            <div\n              className=\"rounded-md border px-[16px] py-[10px]\"\n              style={{ borderColor: \"var(--color-border-muted)\", background: \"var(--color-surface-secondary)\" }}\n            >\n              <div className=\"text-2xs font-medium uppercase tracking-[0.06em] text-text-tertiary\">{item.tag}</div>\n              <div className=\"text-sm font-medium\">{item.label}</div>\n              <div className=\"text-xs text-text-secondary\">{item.note}</div>\n            </div>\n            {i < arr.length - 1 && (\n              <span className=\"text-base text-text-tertiary\" aria-hidden>\n                →\n              </span>\n            )}\n          </div>\n        ))}\n      </div>\n\n      {/* Token flow */}\n      <h2 className=\"mt-[32px] text-[18px] font-medium leading-[26px]\">How tokens flow</h2>\n      <p className=\"mt-[8px] text-sm text-text-secondary\">\n        There is exactly one source of truth in code: the <code>@theme</code> block in{\" \"}\n        <code>src/app/globals.css</code>. Everything else derives from it.\n      </p>\n      <div className=\"mt-[16px] flex flex-col gap-[8px]\">\n        {FLOW_STEPS.map((row, i, arr) => (\n          <div key={row.step} className=\"flex items-start gap-[12px]\">\n            <div className=\"flex flex-col items-center self-stretch\">\n              <div\n                className=\"h-[10px] w-[10px] shrink-0 rounded-full\"\n                style={{ background: \"var(--color-blue-400)\", marginTop: 6 }}\n              />\n              {i < arr.length - 1 && (\n                <div className=\"w-[2px] flex-1\" style={{ background: \"var(--color-border-light)\" }} />\n              )}\n            </div>\n            <div className=\"pb-[12px]\">\n              <div className=\"text-sm font-medium\">{row.step}</div>\n              <div className=\"text-sm text-text-secondary\">{row.detail}</div>\n            </div>\n          </div>\n        ))}\n      </div>\n      <div\n        className=\"mt-[8px] rounded-md border px-[16px] py-[12px] text-sm\"\n        style={{ borderColor: \"var(--color-success-200)\", background: \"var(--color-success-50)\", color: \"var(--color-success-700)\" }}\n      >\n        Example: Figma variable <strong>text/primary</strong> → <code>--color-text-primary: #101828</code>{\" \"}\n        in <code>@theme</code> → Tailwind class <code>text-text-primary</code> → used by Button, Table,\n        every title.\n      </div>\n\n      {/* House rules */}\n      <h2 className=\"mt-[32px] text-[18px] font-medium leading-[26px]\">Workshop house rules</h2>\n      <ul className=\"mt-[8px] flex list-disc flex-col gap-[4px] pl-[20px] text-sm text-text-secondary\">\n        <li>Tokens only — if a value is not in <code>@theme</code>, it does not go in a component.</li>\n        <li>One shared widget-title style per page: 18px/26px medium, sized so the longest title fits one line.</li>\n        <li>All icons are real Figma SVG exports (<code>public/icons/…</code>) — never hand-drawn.</li>\n        <li>Pixel-perfect at 1920×1080; the whole UI scales proportionally to the viewport.</li>\n      </ul>\n    </div>\n  );\n}\n\nexport const Welcome: Story = {\n  render: () => <WelcomePage />,\n};\n"
+      },
+      "stories": [
+        {
+          "id": "design-system-welcome--welcome",
+          "name": "Welcome",
+          "snippet": "const Welcome = () => <WelcomePage />;"
+        }
+      ]
+    },
+    "foundations-colors": {
+      "id": "foundations-colors",
+      "name": "Colors",
+      "path": "./src/design-system/Colors.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n   7 |  */\n   8 |\n>  9 | const meta = {\n     | ^\n  10 |   title: \"Foundations/Colors\",\n  11 |   parameters: {\n  12 |     layout: \"padded\",\n\n./src/design-system/Colors.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\nimport { colorGroups, type Token } from \"./tokens\";\n\n/**\n * Foundations / Colors — every color token from globals.css @theme,\n * grouped by role, rendered from the typed data in tokens.ts.\n */\n\nconst meta = {\n  title: \"Foundations/Colors\",\n  parameters: {\n    layout: \"padded\",\n    docs: {\n      description: {\n        component:\n          \"Every color token in the system, grouped by role: semantic text/surface/border/icon colors first (use these), then the raw ramps (neutrals, grays, blues), status greens, and the chart-only data-viz palette. Values are read from src/design-system/tokens.ts, a typed mirror of the @theme block in src/app/globals.css.\",\n      },\n    },\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\n/** True for colors light enough to need a border on a white page. */\nfunction isLight(hex: string): boolean {\n  const h = hex.replace(\"#\", \"\");\n  if (h.length !== 6) return true;\n  const r = parseInt(h.slice(0, 2), 16);\n  const g = parseInt(h.slice(2, 4), 16);\n  const b = parseInt(h.slice(4, 6), 16);\n  // Perceived luminance, 0–255\n  return 0.299 * r + 0.587 * g + 0.114 * b > 210;\n}\n\nfunction Swatch({ token }: { token: Token }) {\n  return (\n    <div className=\"w-[176px]\">\n      <div\n        className=\"h-[64px] w-[64px] rounded-md\"\n        style={{\n          background: token.value,\n          border: isLight(token.value) ? \"1px solid var(--color-border-muted)\" : \"1px solid transparent\",\n        }}\n      />\n      <div\n        className=\"mt-[8px] break-all text-xs font-medium text-text-primary\"\n        style={{ fontFamily: \"var(--font-geist)\" }}\n      >\n        {token.name}\n      </div>\n      <div className=\"text-xs text-text-secondary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n        {token.value}\n      </div>\n      <div className=\"mt-[2px] text-xs leading-[16px] text-text-tertiary\">{token.usage}</div>\n    </div>\n  );\n}\n\nfunction ColorGroup({ title, description, tokens }: { title: string; description: string; tokens: Token[] }) {\n  return (\n    <section className=\"mb-[32px]\">\n      <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">{title}</h2>\n      <p className=\"mt-[2px] text-sm text-text-secondary\">{description}</p>\n      <div className=\"mt-[16px] flex flex-wrap gap-[24px]\">\n        {tokens.map((token) => (\n          <Swatch key={token.name} token={token} />\n        ))}\n      </div>\n    </section>\n  );\n}\n\nexport const AllColors: Story = {\n  name: \"All Colors\",\n  render: () => (\n    <div className=\"font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n      {colorGroups.map((group) => (\n        <ColorGroup key={group.title} {...group} />\n      ))}\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "foundations-colors--all-colors",
+          "name": "All Colors",
+          "snippet": "const AllColors = () => (\n  <div className=\"font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n    {colorGroups.map((group) => (\n      <ColorGroup key={group.title} {...group} />\n    ))}\n  </div>\n);"
+        }
+      ]
+    },
+    "foundations-typography": {
+      "id": "foundations-typography",
+      "name": "Typography",
+      "path": "./src/design-system/Typography.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n   7 |  */\n   8 |\n>  9 | const meta = {\n     | ^\n  10 |   title: \"Foundations/Typography\",\n  11 |   parameters: {\n  12 |     layout: \"padded\",\n\n./src/design-system/Typography.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\nimport { typeScale, fonts, widgetTitleRule } from \"./tokens\";\n\n/**\n * Foundations / Typography — the type scale (2xs → xl), the three font\n * families and where each is used, and the shared widget-title rule.\n */\n\nconst meta = {\n  title: \"Foundations/Typography\",\n  parameters: {\n    layout: \"padded\",\n    docs: {\n      description: {\n        component:\n          \"The Finout type scale (text-2xs through text-xl, each a size/line-height pair from @theme) and the three font families: Helvetica Neue for headings/body/buttons, Inter for sidebar navigation, and Geist for inputs, counters and badges. Also documents the project rule that every widget title on a page shares one 18px/26px style.\",\n      },\n    },\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nconst SAMPLE = \"Monthly cloud spend $15,596\";\n\nconst FONT_USAGE: { label: string; varName: string; stack: string; usedFor: string }[] = [\n  {\n    label: \"Helvetica Neue\",\n    varName: \"--font-sans\",\n    stack: \"var(--font-sans)\",\n    usedFor: \"Default UI font — headings, body copy, buttons, table cells\",\n  },\n  {\n    label: \"Inter\",\n    varName: \"--font-inter\",\n    stack: \"var(--font-inter)\",\n    usedFor: \"Sidebar navigation labels only\",\n  },\n  {\n    label: \"Geist\",\n    varName: \"--font-geist\",\n    stack: \"var(--font-geist)\",\n    usedFor: \"Inputs, counters and badges — anywhere digits must align cleanly\",\n  },\n];\n\nfunction ScaleRow({ className, size, lineHeight, usage }: (typeof typeScale)[number]) {\n  return (\n    <div\n      className=\"flex items-baseline gap-[24px] border-b py-[16px]\"\n      style={{ borderColor: \"var(--color-border-lighter)\" }}\n    >\n      <div className=\"w-[176px] shrink-0\">\n        <div className=\"text-sm font-medium text-text-primary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n          {className} · {parseInt(size)}/{parseInt(lineHeight)}\n        </div>\n        <div className=\"mt-[2px] text-xs leading-[16px] text-text-tertiary\">{usage}</div>\n      </div>\n      <div\n        className=\"min-w-0 text-text-primary\"\n        style={{ fontSize: size, lineHeight, fontFamily: \"var(--font-sans)\" }}\n      >\n        {SAMPLE}\n      </div>\n    </div>\n  );\n}\n\nexport const TypeScale: Story = {\n  name: \"Type Scale\",\n  render: () => (\n    <div className=\"max-w-[880px] font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n      <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Type scale</h2>\n      <p className=\"mt-[2px] text-sm text-text-secondary\">\n        Five steps, each a paired size/line-height token in <code>@theme</code>. Body typeface is\n        Helvetica Neue.\n      </p>\n      <div className=\"mt-[8px]\">\n        {typeScale.map((entry) => (\n          <ScaleRow key={entry.name} {...entry} />\n        ))}\n      </div>\n\n      {/* Widget title rule */}\n      <div\n        className=\"mt-[24px] rounded-xl border p-[24px]\"\n        style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n      >\n        <div className=\"text-2xs font-medium uppercase tracking-[0.06em] text-text-tertiary\">\n          Project rule — widget titles\n        </div>\n        <div className={widgetTitleRule.className + \" mt-[8px]\"}>Monthly potential savings</div>\n        <p className=\"mt-[8px] text-sm text-text-secondary\">\n          Every widget/card title on a page uses one shared style —{\" \"}\n          <strong>\n            {parseInt(widgetTitleRule.size)}/{parseInt(widgetTitleRule.lineHeight)} medium\n          </strong>{\" \"}\n          (<code>{widgetTitleRule.className}</code>) — sized so the longest title on the page fits one\n          line inside an equal-width card. Never wrap a title and never shrink one title below its\n          siblings; if a longer title arrives, lower the shared size for the whole page.\n        </p>\n      </div>\n    </div>\n  ),\n};\n\nexport const FontFamilies: Story = {\n  name: \"Font Families\",\n  render: () => (\n    <div className=\"max-w-[880px] font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n      <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Font families</h2>\n      <p className=\"mt-[2px] text-sm text-text-secondary\">\n        Three families, each with a fixed role. All are loaded via <code>next/font</code> in{\" \"}\n        <code>src/app/layout.tsx</code> and <code>.storybook/preview.tsx</code>.\n      </p>\n      <div className=\"mt-[16px] flex flex-col gap-[16px]\">\n        {FONT_USAGE.map((font) => (\n          <div\n            key={font.varName}\n            className=\"rounded-xl border p-[24px]\"\n            style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n          >\n            <div className=\"flex flex-wrap items-baseline gap-x-[12px]\">\n              <div className=\"text-sm font-medium text-text-primary\">{font.label}</div>\n              <div className=\"text-xs text-text-tertiary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n                {font.varName}\n              </div>\n            </div>\n            <div\n              className=\"mt-[8px] text-[20px] leading-[28px] text-text-primary\"\n              style={{ fontFamily: font.stack }}\n            >\n              {SAMPLE}\n            </div>\n            <div className=\"mt-[4px] text-sm text-text-secondary\" style={{ fontFamily: font.stack }}>\n              ABCDEFGHIJKLM abcdefghijklm 0123456789 $%&\n            </div>\n            <div className=\"mt-[8px] text-xs leading-[16px] text-text-tertiary\">{font.usedFor}</div>\n          </div>\n        ))}\n      </div>\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "foundations-typography--type-scale",
+          "name": "Type Scale",
+          "snippet": "const TypeScale = () => (\n  <div className=\"max-w-[880px] font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n    <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Type scale</h2>\n    <p className=\"mt-[2px] text-sm text-text-secondary\">\n      Five steps, each a paired size/line-height token in <code>@theme</code>. Body typeface is\n      Helvetica Neue.\n    </p>\n    <div className=\"mt-[8px]\">\n      {typeScale.map((entry) => (\n        <ScaleRow key={entry.name} {...entry} />\n      ))}\n    </div>\n\n    {/* Widget title rule */}\n    <div\n      className=\"mt-[24px] rounded-xl border p-[24px]\"\n      style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n    >\n      <div className=\"text-2xs font-medium uppercase tracking-[0.06em] text-text-tertiary\">\n        Project rule — widget titles\n      </div>\n      <div className={widgetTitleRule.className + \" mt-[8px]\"}>Monthly potential savings</div>\n      <p className=\"mt-[8px] text-sm text-text-secondary\">\n        Every widget/card title on a page uses one shared style —{\" \"}\n        <strong>\n          {parseInt(widgetTitleRule.size)}/{parseInt(widgetTitleRule.lineHeight)} medium\n        </strong>{\" \"}\n        (<code>{widgetTitleRule.className}</code>) — sized so the longest title on the page fits one\n        line inside an equal-width card. Never wrap a title and never shrink one title below its\n        siblings; if a longer title arrives, lower the shared size for the whole page.\n      </p>\n    </div>\n  </div>\n);"
+        },
+        {
+          "id": "foundations-typography--font-families",
+          "name": "Font Families",
+          "snippet": "const FontFamilies = () => (\n  <div className=\"max-w-[880px] font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n    <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Font families</h2>\n    <p className=\"mt-[2px] text-sm text-text-secondary\">\n      Three families, each with a fixed role. All are loaded via <code>next/font</code> in{\" \"}\n      <code>src/app/layout.tsx</code> and <code>.storybook/preview.tsx</code>.\n    </p>\n    <div className=\"mt-[16px] flex flex-col gap-[16px]\">\n      {FONT_USAGE.map((font) => (\n        <div\n          key={font.varName}\n          className=\"rounded-xl border p-[24px]\"\n          style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n        >\n          <div className=\"flex flex-wrap items-baseline gap-x-[12px]\">\n            <div className=\"text-sm font-medium text-text-primary\">{font.label}</div>\n            <div className=\"text-xs text-text-tertiary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n              {font.varName}\n            </div>\n          </div>\n          <div\n            className=\"mt-[8px] text-[20px] leading-[28px] text-text-primary\"\n            style={{ fontFamily: font.stack }}\n          >\n            {SAMPLE}\n          </div>\n          <div className=\"mt-[4px] text-sm text-text-secondary\" style={{ fontFamily: font.stack }}>\n            ABCDEFGHIJKLM abcdefghijklm 0123456789 $%&\n          </div>\n          <div className=\"mt-[8px] text-xs leading-[16px] text-text-tertiary\">{font.usedFor}</div>\n        </div>\n      ))}\n    </div>\n  </div>\n);"
+        }
+      ]
+    },
+    "foundations-spacing": {
+      "id": "foundations-spacing",
+      "name": "Spacing",
+      "path": "./src/design-system/Spacing.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n   8 |  */\n   9 |\n> 10 | const meta = {\n     | ^\n  11 |   title: \"Foundations/Spacing\",\n  12 |   parameters: {\n  13 |     layout: \"padded\",\n\n./src/design-system/Spacing.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\n\n/**\n * Foundations / Spacing — the spacing steps actually used across the\n * project's components (paddings and gaps), on a 4px base grid.\n * Spacing is a convention here, not a @theme token: components use\n * Tailwind arbitrary values like p-[24px] / gap-[8px].\n */\n\nconst meta = {\n  title: \"Foundations/Spacing\",\n  parameters: {\n    layout: \"padded\",\n    docs: {\n      description: {\n        component:\n          \"The spacing values actually used in the project's components — a 4px-base scale (4/8/12/16/24/32). Spacing is not defined in @theme; components apply it with Tailwind arbitrary values (p-[24px], gap-[8px], ...). This page documents which step to reach for where.\",\n      },\n    },\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nconst SPACING: { px: number; usedFor: string }[] = [\n  { px: 4, usedFor: \"Icon-to-label gaps, badge inner gaps (gap-[4px])\" },\n  { px: 8, usedFor: \"The workhorse gap — control rows, chips, dropdown offset (gap-[8px], px-[8px])\" },\n  { px: 12, usedFor: \"Input/select horizontal padding, gaps inside cards (px-[12px], gap-[12px])\" },\n  { px: 16, usedFor: \"Compact card padding, button horizontal padding (p-[16px], px-[16px])\" },\n  { px: 24, usedFor: \"Default card/widget padding, grid gaps between cards (p-[24px], gap-[24px])\" },\n  { px: 32, usedFor: \"Large section gaps between page regions (gap-[32px])\" },\n];\n\nexport const Scale: Story = {\n  render: () => (\n    <div className=\"max-w-[880px] font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n      <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Spacing scale</h2>\n      <p className=\"mt-[2px] text-sm text-text-secondary\">\n        4px base grid. Six steps cover the whole product: 4 · 8 · 12 · 16 · 24 · 32.\n      </p>\n      <div className=\"mt-[16px] flex flex-col gap-[12px]\">\n        {SPACING.map(({ px, usedFor }) => (\n          <div\n            key={px}\n            className=\"flex items-center gap-[24px] rounded-md border px-[16px] py-[12px]\"\n            style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n          >\n            <div\n              className=\"w-[64px] shrink-0 text-sm font-medium text-text-primary\"\n              style={{ fontFamily: \"var(--font-geist)\" }}\n            >\n              {px}px\n            </div>\n            <div\n              className=\"h-[16px] shrink-0 rounded-sm\"\n              style={{ width: px * 4, background: \"var(--color-blue-400)\" }}\n              title={`${px}px (bar drawn at 4x)`}\n            />\n            <div className=\"min-w-0 text-sm text-text-secondary\">{usedFor}</div>\n          </div>\n        ))}\n      </div>\n      <p className=\"mt-[12px] text-xs text-text-tertiary\">\n        Bars are drawn at 4× for legibility. In code, spacing is applied with Tailwind arbitrary\n        values (e.g. <code>p-[24px]</code>) so it always matches the Figma measurement exactly.\n      </p>\n\n      {/* Live examples */}\n      <h2 className=\"mt-[32px] text-[18px] font-medium leading-[26px] text-text-primary\">In context</h2>\n      <div className=\"mt-[16px] flex flex-wrap gap-[24px]\">\n        <div\n          className=\"rounded-xl border p-[24px]\"\n          style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n        >\n          <div className=\"text-xs text-text-tertiary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n            p-[24px] — widget card padding\n          </div>\n          <div className=\"mt-[8px] flex items-center gap-[8px]\">\n            <div className=\"h-[24px] w-[24px] rounded-sm\" style={{ background: \"var(--color-blue-50)\" }} />\n            <div className=\"text-sm text-text-secondary\">gap-[8px] between icon and label</div>\n          </div>\n        </div>\n        <div\n          className=\"rounded-xl border p-[16px]\"\n          style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n        >\n          <div className=\"text-xs text-text-tertiary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n            p-[16px] — compact card padding\n          </div>\n          <div className=\"mt-[8px] text-sm text-text-secondary\">Used by KPI tiles and dense panels</div>\n        </div>\n      </div>\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "foundations-spacing--scale",
+          "name": "Scale",
+          "snippet": "const Scale = () => (\n  <div className=\"max-w-[880px] font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n    <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Spacing scale</h2>\n    <p className=\"mt-[2px] text-sm text-text-secondary\">\n      4px base grid. Six steps cover the whole product: 4 · 8 · 12 · 16 · 24 · 32.\n    </p>\n    <div className=\"mt-[16px] flex flex-col gap-[12px]\">\n      {SPACING.map(({ px, usedFor }) => (\n        <div\n          key={px}\n          className=\"flex items-center gap-[24px] rounded-md border px-[16px] py-[12px]\"\n          style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n        >\n          <div\n            className=\"w-[64px] shrink-0 text-sm font-medium text-text-primary\"\n            style={{ fontFamily: \"var(--font-geist)\" }}\n          >\n            {px}px\n          </div>\n          <div\n            className=\"h-[16px] shrink-0 rounded-sm\"\n            style={{ width: px * 4, background: \"var(--color-blue-400)\" }}\n            title={`${px}px (bar drawn at 4x)`}\n          />\n          <div className=\"min-w-0 text-sm text-text-secondary\">{usedFor}</div>\n        </div>\n      ))}\n    </div>\n    <p className=\"mt-[12px] text-xs text-text-tertiary\">\n      Bars are drawn at 4× for legibility. In code, spacing is applied with Tailwind arbitrary\n      values (e.g. <code>p-[24px]</code>) so it always matches the Figma measurement exactly.\n    </p>\n\n    {/* Live examples */}\n    <h2 className=\"mt-[32px] text-[18px] font-medium leading-[26px] text-text-primary\">In context</h2>\n    <div className=\"mt-[16px] flex flex-wrap gap-[24px]\">\n      <div\n        className=\"rounded-xl border p-[24px]\"\n        style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n      >\n        <div className=\"text-xs text-text-tertiary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n          p-[24px] — widget card padding\n        </div>\n        <div className=\"mt-[8px] flex items-center gap-[8px]\">\n          <div className=\"h-[24px] w-[24px] rounded-sm\" style={{ background: \"var(--color-blue-50)\" }} />\n          <div className=\"text-sm text-text-secondary\">gap-[8px] between icon and label</div>\n        </div>\n      </div>\n      <div\n        className=\"rounded-xl border p-[16px]\"\n        style={{ borderColor: \"var(--color-border-light)\", background: \"var(--color-surface-primary)\" }}\n      >\n        <div className=\"text-xs text-text-tertiary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n          p-[16px] — compact card padding\n        </div>\n        <div className=\"mt-[8px] text-sm text-text-secondary\">Used by KPI tiles and dense panels</div>\n      </div>\n    </div>\n  </div>\n);"
+        }
+      ]
+    },
+    "foundations-shadows-radius": {
+      "id": "foundations-shadows-radius",
+      "name": "Shadows&Radius",
+      "path": "./src/design-system/ShadowsRadius.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n   7 |  */\n   8 |\n>  9 | const meta = {\n     | ^\n  10 |   title: \"Foundations/Shadows & Radius\",\n  11 |   parameters: {\n  12 |     layout: \"padded\",\n\n./src/design-system/ShadowsRadius.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\nimport { shadows, radii } from \"./tokens\";\n\n/**\n * Foundations / Shadows & Radius — elevation tokens demoed on white cards,\n * and the corner-radius scale on squares. Data comes from tokens.ts.\n */\n\nconst meta = {\n  title: \"Foundations/Shadows & Radius\",\n  parameters: {\n    layout: \"padded\",\n    docs: {\n      description: {\n        component:\n          \"Elevation and shape. Six shadow tokens (xs, sm, md, medium, lg, xl) go from a hairline lift on buttons up to modal-level elevation; five radius tokens (4, 8, 10, 12, full) map to badges, buttons, menus, cards and pills. All values live in the @theme block of globals.css.\",\n      },\n    },\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nexport const Shadows: Story = {\n  render: () => (\n    <div className=\"font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n      <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Shadows</h2>\n      <p className=\"mt-[2px] text-sm text-text-secondary\">\n        Rendered on white cards over the app canvas, exactly as they appear in the product.\n      </p>\n      <div\n        className=\"mt-[16px] flex flex-wrap gap-[32px] rounded-xl p-[32px]\"\n        style={{ background: \"var(--color-canvas)\" }}\n      >\n        {shadows.map((token) => (\n          <div key={token.name} className=\"w-[200px]\">\n            <div\n              className=\"flex h-[96px] items-center justify-center rounded-xl bg-white\"\n              style={{ boxShadow: token.value }}\n            >\n              <span className=\"text-sm font-medium text-text-primary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n                {token.name.replace(\"--shadow-\", \"shadow-\")}\n              </span>\n            </div>\n            <div\n              className=\"mt-[8px] text-xs font-medium text-text-primary\"\n              style={{ fontFamily: \"var(--font-geist)\" }}\n            >\n              {token.name}\n            </div>\n            <div className=\"mt-[2px] text-xs leading-[16px] text-text-tertiary\">{token.usage}</div>\n          </div>\n        ))}\n      </div>\n    </div>\n  ),\n};\n\nexport const Radius: Story = {\n  render: () => (\n    <div className=\"font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n      <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Corner radius</h2>\n      <p className=\"mt-[2px] text-sm text-text-secondary\">\n        Five steps: 4px (badges) → 8px (buttons, inputs) → 10px (menus) → 12px (cards) → full (pills).\n      </p>\n      <div className=\"mt-[16px] flex flex-wrap gap-[32px]\">\n        {radii.map((token) => (\n          <div key={token.name} className=\"w-[160px]\">\n            <div\n              className=\"h-[80px] w-[80px] border\"\n              style={{\n                borderRadius: token.value,\n                background: \"var(--color-blue-50)\",\n                borderColor: \"var(--color-blue-400)\",\n              }}\n            />\n            <div\n              className=\"mt-[8px] text-xs font-medium text-text-primary\"\n              style={{ fontFamily: \"var(--font-geist)\" }}\n            >\n              {token.name}\n            </div>\n            <div className=\"text-xs text-text-secondary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n              {token.value}\n            </div>\n            <div className=\"mt-[2px] text-xs leading-[16px] text-text-tertiary\">{token.usage}</div>\n          </div>\n        ))}\n      </div>\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "foundations-shadows-radius--shadows",
+          "name": "Shadows",
+          "snippet": "const Shadows = () => (\n  <div className=\"font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n    <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Shadows</h2>\n    <p className=\"mt-[2px] text-sm text-text-secondary\">\n      Rendered on white cards over the app canvas, exactly as they appear in the product.\n    </p>\n    <div\n      className=\"mt-[16px] flex flex-wrap gap-[32px] rounded-xl p-[32px]\"\n      style={{ background: \"var(--color-canvas)\" }}\n    >\n      {shadows.map((token) => (\n        <div key={token.name} className=\"w-[200px]\">\n          <div\n            className=\"flex h-[96px] items-center justify-center rounded-xl bg-white\"\n            style={{ boxShadow: token.value }}\n          >\n            <span className=\"text-sm font-medium text-text-primary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n              {token.name.replace(\"--shadow-\", \"shadow-\")}\n            </span>\n          </div>\n          <div\n            className=\"mt-[8px] text-xs font-medium text-text-primary\"\n            style={{ fontFamily: \"var(--font-geist)\" }}\n          >\n            {token.name}\n          </div>\n          <div className=\"mt-[2px] text-xs leading-[16px] text-text-tertiary\">{token.usage}</div>\n        </div>\n      ))}\n    </div>\n  </div>\n);"
+        },
+        {
+          "id": "foundations-shadows-radius--radius",
+          "name": "Radius",
+          "snippet": "const Radius = () => (\n  <div className=\"font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n    <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Corner radius</h2>\n    <p className=\"mt-[2px] text-sm text-text-secondary\">\n      Five steps: 4px (badges) → 8px (buttons, inputs) → 10px (menus) → 12px (cards) → full (pills).\n    </p>\n    <div className=\"mt-[16px] flex flex-wrap gap-[32px]\">\n      {radii.map((token) => (\n        <div key={token.name} className=\"w-[160px]\">\n          <div\n            className=\"h-[80px] w-[80px] border\"\n            style={{\n              borderRadius: token.value,\n              background: \"var(--color-blue-50)\",\n              borderColor: \"var(--color-blue-400)\",\n            }}\n          />\n          <div\n            className=\"mt-[8px] text-xs font-medium text-text-primary\"\n            style={{ fontFamily: \"var(--font-geist)\" }}\n          >\n            {token.name}\n          </div>\n          <div className=\"text-xs text-text-secondary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n            {token.value}\n          </div>\n          <div className=\"mt-[2px] text-xs leading-[16px] text-text-tertiary\">{token.usage}</div>\n        </div>\n      ))}\n    </div>\n  </div>\n);"
+        }
+      ]
+    },
+    "foundations-icons": {
+      "id": "foundations-icons",
+      "name": "Icons",
+      "path": "./src/design-system/Icons.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n   8 |  */\n   9 |\n> 10 | const meta = {\n     | ^\n  11 |   title: \"Foundations/Icons\",\n  12 |   parameters: {\n  13 |     layout: \"padded\",\n\n./src/design-system/Icons.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\n\n/**\n * Foundations / Icons — a curated gallery of the project's icon set.\n * PROJECT RULE: every icon is a real Figma SVG export from public/icons/**\n * (file lhnXVSWU3CbI8QP3BKE0bx) — icons are never hand-drawn or substituted.\n * This list is curated by hand; when new icons are exported, add them here.\n */\n\nconst meta = {\n  title: \"Foundations/Icons\",\n  parameters: {\n    layout: \"padded\",\n    docs: {\n      description: {\n        component:\n          \"A representative gallery of the project's icon set, grouped by source directory under public/icons. Every icon is a real SVG exported from the Figma file — never hand-drawn (project rule). Colors are baked into the exports, matching the icon color tokens (icon-primary #7b889e, icon-secondary #475467, link #175cd3, brand #429674).\",\n      },\n    },\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\ninterface IconEntry {\n  src: string;\n  name: string;\n  dir: string;\n}\n\nconst icon = (dir: string, file: string): IconEntry => ({\n  src: `/icons/${dir}/${file}.svg`,\n  name: file,\n  dir,\n});\n\nconst ICONS: IconEntry[] = [\n  // Sidebar navigation (dark 220px nav) — all single-file nav icons.\n  // Cost per Entity, Reports and Resources are multi-part Figma exports\n  // (cost-per-entity-p1..p4 etc.) composed inside the Sidebar component,\n  // so they are not shown as single tiles here.\n  icon(\"sidebar\", \"overview\"),\n  icon(\"sidebar\", \"dashboards\"),\n  icon(\"sidebar\", \"megabill\"),\n  icon(\"sidebar\", \"virtual-tags\"),\n  icon(\"sidebar\", \"data-explorer\"),\n  icon(\"sidebar\", \"anomalies\"),\n  icon(\"sidebar\", \"costguard\"),\n  icon(\"sidebar\", \"finops-ai\"),\n  icon(\"sidebar\", \"billy\"),\n  icon(\"sidebar\", \"financial-plans\"),\n  icon(\"sidebar\", \"my-commitments\"),\n  icon(\"sidebar\", \"commitments-log\"),\n  icon(\"sidebar\", \"governance\"),\n  icon(\"sidebar\", \"account\"),\n  icon(\"sidebar\", \"settings\"),\n  icon(\"sidebar\", \"documentation\"),\n  icon(\"sidebar\", \"chevron-down\"),\n\n  // Top navigation\n  icon(\"topnav\", \"house\"),\n  icon(\"topnav\", \"external-link\"),\n  icon(\"topnav\", \"chevron-down-24\"),\n\n  // Shared UI controls\n  icon(\"ui\", \"search\"),\n  icon(\"ui\", \"plus\"),\n  icon(\"ui\", \"folder\"),\n  icon(\"ui\", \"folder-menu\"),\n  icon(\"ui\", \"chevron-down-16\"),\n  icon(\"ui\", \"ellipsis-vertical\"),\n  icon(\"ui\", \"arrow-down\"),\n  icon(\"ui\", \"finout-fab\"),\n\n  // Home screen tiles\n  icon(\"home\", \"greeting-sun\"),\n  icon(\"home\", \"kpi-tile-dollar\"),\n  icon(\"home\", \"pie-chart-01\"),\n  icon(\"home\", \"persona-finops\"),\n  icon(\"home\", \"anomaly-line\"),\n  icon(\"home\", \"badge-arrow-up\"),\n  icon(\"home\", \"badge-arrow-down\"),\n\n  // Anomalies screen\n  icon(\"anomalies\", \"investigate\"),\n  icon(\"anomalies\", \"pencil\"),\n  icon(\"anomalies\", \"trash\"),\n  icon(\"anomalies\", \"comment\"),\n  icon(\"anomalies\", \"red-arrow-up\"),\n  icon(\"anomalies\", \"finout-fab-24\"),\n\n  // MegaBill screen\n  icon(\"megabill\", \"calendar-16\"),\n  icon(\"megabill\", \"download\"),\n  icon(\"megabill\", \"grid\"),\n  icon(\"megabill\", \"sparkle\"),\n  icon(\"megabill\", \"views-glasses\"),\n  icon(\"megabill\", \"chart-column\"),\n  icon(\"megabill\", \"chart-line\"),\n  icon(\"megabill\", \"list-filter-16\"),\n];\n\nconst GROUP_LABELS: Record<string, string> = {\n  sidebar: \"Sidebar navigation\",\n  topnav: \"Top navigation\",\n  ui: \"Shared UI controls\",\n  home: \"Home screen\",\n  anomalies: \"Anomalies screen\",\n  megabill: \"MegaBill screen\",\n};\n\nconst GROUP_ORDER = [\"sidebar\", \"topnav\", \"ui\", \"home\", \"anomalies\", \"megabill\"];\n\nfunction IconTile({ entry }: { entry: IconEntry }) {\n  return (\n    <div className=\"flex w-[104px] flex-col items-center gap-[8px]\">\n      <div\n        className=\"flex h-[56px] w-[56px] items-center justify-center rounded-md border bg-white\"\n        style={{ borderColor: \"var(--color-border-light)\" }}\n      >\n        {/* eslint-disable-next-line @next/next/no-img-element -- static SVG asset gallery */}\n        <img src={entry.src} alt={entry.name} className=\"max-h-[32px] max-w-[32px]\" />\n      </div>\n      <div\n        className=\"w-full break-words text-center text-2xs leading-[14px] text-text-secondary\"\n        style={{ fontFamily: \"var(--font-geist)\" }}\n      >\n        {entry.name}\n      </div>\n    </div>\n  );\n}\n\nexport const Gallery: Story = {\n  render: () => (\n    <div className=\"max-w-[960px] font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n      <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Icon gallery</h2>\n      <p className=\"mt-[2px] max-w-[720px] text-sm text-text-secondary\">\n        A curated, representative subset of <code>public/icons/**</code>. All icons are real Figma SVG\n        exports — never hand-drawn (project rule). Colors are baked into each export and match the\n        icon color tokens.\n      </p>\n      {GROUP_ORDER.map((dir) => (\n        <section key={dir} className=\"mt-[24px]\">\n          <h3 className=\"text-sm font-medium text-text-primary\">\n            {GROUP_LABELS[dir]}{\" \"}\n            <span className=\"font-normal text-text-tertiary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n              public/icons/{dir}\n            </span>\n          </h3>\n          <div className=\"mt-[12px] flex flex-wrap gap-[16px]\">\n            {ICONS.filter((i) => i.dir === dir).map((entry) => (\n              <IconTile key={entry.src} entry={entry} />\n            ))}\n          </div>\n        </section>\n      ))}\n      <p className=\"mt-[24px] text-xs text-text-tertiary\">\n        Not shown: multi-part exports (e.g. cost-per-entity-p1…p4, reports-p1…p4, resources-p1…p3,\n        info-circle vectors) that are composed inside their components, and per-variant duplicates.\n      </p>\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "foundations-icons--gallery",
+          "name": "Gallery",
+          "snippet": "const Gallery = () => (\n  <div className=\"max-w-[960px] font-sans\" style={{ fontFamily: \"var(--font-sans)\" }}>\n    <h2 className=\"text-[18px] font-medium leading-[26px] text-text-primary\">Icon gallery</h2>\n    <p className=\"mt-[2px] max-w-[720px] text-sm text-text-secondary\">\n      A curated, representative subset of <code>public/icons/**</code>. All icons are real Figma SVG\n      exports — never hand-drawn (project rule). Colors are baked into each export and match the\n      icon color tokens.\n    </p>\n    {GROUP_ORDER.map((dir) => (\n      <section key={dir} className=\"mt-[24px]\">\n        <h3 className=\"text-sm font-medium text-text-primary\">\n          {GROUP_LABELS[dir]}{\" \"}\n          <span className=\"font-normal text-text-tertiary\" style={{ fontFamily: \"var(--font-geist)\" }}>\n            public/icons/{dir}\n          </span>\n        </h3>\n        <div className=\"mt-[12px] flex flex-wrap gap-[16px]\">\n          {ICONS.filter((i) => i.dir === dir).map((entry) => (\n            <IconTile key={entry.src} entry={entry} />\n          ))}\n        </div>\n      </section>\n    ))}\n    <p className=\"mt-[24px] text-xs text-text-tertiary\">\n      Not shown: multi-part exports (e.g. cost-per-entity-p1…p4, reports-p1…p4, resources-p1…p3,\n      info-circle vectors) that are composed inside their components, and per-variant duplicates.\n    </p>\n  </div>\n);"
+        }
+      ]
+    },
+    "atoms-segmented-switcher": {
+      "id": "atoms-segmented-switcher",
+      "name": "CostUsageSwitcher",
+      "path": "./src/components/anomaly-form/CostUsageSwitcher.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "CostUsageSwitcher",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/anomaly-form/CostUsageSwitcher.tsx",
+        "actualName": "CostUsageSwitcher",
+        "exportName": "CostUsageSwitcher",
+        "props": {
+          "value": {
+            "required": true,
+            "tsType": {
+              "name": "union",
+              "raw": "\"cost\" | \"usage\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"cost\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"usage\""
+                }
+              ]
+            },
+            "description": ""
+          },
+          "onChange": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(value: \"cost\" | \"usage\") => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "\"cost\" | \"usage\"",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "\"cost\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"usage\""
+                        }
+                      ]
+                    },
+                    "name": "value"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "atoms-segmented-switcher--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => <SwitcherDemo />;",
+          "description": "Stateful demo — click a segment to move the active (blue) state."
+        },
+        {
+          "id": "atoms-segmented-switcher--cost-active",
+          "name": "Cost Active",
+          "snippet": "const CostActive = () => <CostUsageSwitcher value=\"cost\" onChange={() => {}} />;",
+          "description": "Static controlled state: Cost segment active."
+        },
+        {
+          "id": "atoms-segmented-switcher--usage-active",
+          "name": "Usage Active",
+          "snippet": "const UsageActive = () => <CostUsageSwitcher value=\"usage\" onChange={() => {}} />;",
+          "description": "Static controlled state: Usage segment active."
+        }
+      ],
+      "import": "import { CostUsageSwitcher } from \"finout-workshop\";"
+    },
+    "atoms-widget-button": {
+      "id": "atoms-widget-button",
+      "name": "WidgetButton",
+      "path": "./src/components/home/WidgetButton.stories.tsx",
+      "jsDocTags": {},
+      "description": "Figma widget CTA button (white, #d0d5dd border, Inter Semi Bold #344054)",
+      "reactDocgen": {
+        "description": "Figma widget CTA button (white, #d0d5dd border, Inter Semi Bold #344054)",
+        "methods": [],
+        "displayName": "WidgetButton",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/home/ProductCard.tsx",
+        "actualName": "WidgetButton",
+        "exportName": "WidgetButton",
+        "props": {
+          "children": {
+            "required": true,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"\"",
+              "computed": false
+            }
+          },
+          "onClick": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "href": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "When set, renders a Link with the exact same button chrome"
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "atoms-widget-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => <WidgetButton>Go to Dashboards</WidgetButton>;",
+          "description": "Plain button chrome — fills its container's width."
+        },
+        {
+          "id": "atoms-widget-button--as-link",
+          "name": "As Link",
+          "snippet": "const AsLink = () => <WidgetButton href=\"/virtual-tags\">Go to Virtual Tags</WidgetButton>;",
+          "description": "With `href` it renders a Next.js Link with the exact same chrome."
+        },
+        {
+          "id": "atoms-widget-button--on-click-toast",
+          "name": "On Click Toast",
+          "snippet": "const OnClickToast = () => (\n  <>\n    <WidgetButton onClick={() => showToast(\"Opening Dashboards…\")}>Go to Dashboards</WidgetButton>\n    <Toaster />\n  </>\n);"
+        }
+      ],
+      "import": "import { Toaster, WidgetButton } from \"finout-workshop\";"
+    },
+    "atoms-avatar": {
+      "id": "atoms-avatar",
+      "name": "Avatar",
+      "path": "./src/components/ui/Avatar.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Avatar",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/ui/Avatar.tsx",
+        "actualName": "Avatar",
+        "exportName": "Avatar",
+        "props": {
+          "initials": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "atoms-avatar--initials",
+          "name": "Initials",
+          "snippet": "const Initials = () => <Avatar initials=\"DB\" />;",
+          "description": "Human user — two-letter initials centered in the circle."
+        },
+        {
+          "id": "atoms-avatar--finout-fallback",
+          "name": "Finout Fallback",
+          "snippet": "const FinoutFallback = () => <Avatar />;",
+          "description": "No initials — falls back to the Finout fab icon (tags created by the system)."
+        },
+        {
+          "id": "atoms-avatar--group",
+          "name": "Group",
+          "snippet": "const Group = () => (\n  <div className=\"flex gap-3 items-center\">\n    <Avatar initials=\"DB\" />\n    <Avatar initials=\"AK\" />\n    <Avatar initials=\"RS\" />\n    <Avatar />\n  </div>\n);"
+        }
+      ],
+      "import": "import { Avatar } from \"finout-workshop\";"
+    },
+    "atoms-badge": {
+      "id": "atoms-badge",
+      "name": "FolderBadge",
+      "path": "./src/components/ui/Badge.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "FolderBadge",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/ui/Badge.tsx",
+        "actualName": "FolderBadge",
+        "exportName": "FolderBadge",
+        "props": {
+          "label": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          }
+        }
+      },
+      "subcomponents": {
+        "ProductBadge": {
+          "name": "ProductBadge",
+          "path": "/Users/danielboaron/finout-workshop/src/components/ui/Badge.tsx",
+          "import": "import { ProductBadge } from \"finout-workshop\";",
+          "jsDocTags": {},
+          "reactDocgen": {
+            "description": "",
+            "methods": [],
+            "displayName": "ProductBadge",
+            "definedInFile": "/Users/danielboaron/finout-workshop/src/components/ui/Badge.tsx",
+            "actualName": "ProductBadge",
+            "exportName": "ProductBadge",
+            "props": {
+              "label": {
+                "required": true,
+                "tsType": {
+                  "name": "string"
+                },
+                "description": ""
+              },
+              "variant": {
+                "required": false,
+                "tsType": {
+                  "name": "union",
+                  "raw": "\"blue\" | \"violet\"",
+                  "elements": [
+                    {
+                      "name": "literal",
+                      "value": "\"blue\""
+                    },
+                    {
+                      "name": "literal",
+                      "value": "\"violet\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"blue\"",
+                  "computed": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "atoms-badge--folder",
+          "name": "Folder",
+          "snippet": "const Folder = () => <FolderBadge label=\"Kubernetes\" />;",
+          "description": "Neutral folder pill with the 16px folder icon — Figma \"Badge / Status\"."
+        },
+        {
+          "id": "atoms-badge--product-blue",
+          "name": "Product Blue",
+          "snippet": "const ProductBlue = () => <ProductBadge label=\"Virtual Tag\" variant=\"blue\" />;",
+          "description": "Product pill for a plain Virtual Tag — blue set (#f5faff / #84caff / #194185)."
+        },
+        {
+          "id": "atoms-badge--product-violet",
+          "name": "Product Violet",
+          "snippet": "const ProductViolet = () => <ProductBadge label=\"Relational Virtual Tag\" variant=\"violet\" />;",
+          "description": "Product pill for a Relational Virtual Tag — violet set (#ede9fc / #cabdf7 / #53389e)."
+        },
+        {
+          "id": "atoms-badge--all-badges",
+          "name": "All Badges",
+          "snippet": "const AllBadges = () => (\n  <div className=\"flex gap-4 items-center flex-wrap\">\n    <FolderBadge label=\"Kubernetes\" />\n    <FolderBadge label=\"Data Platform\" />\n    <ProductBadge label=\"Virtual Tag\" variant=\"blue\" />\n    <ProductBadge label=\"Relational Virtual Tag\" variant=\"violet\" />\n  </div>\n);"
+        }
+      ],
+      "import": "import { FolderBadge, ProductBadge } from \"finout-workshop\";"
+    },
+    "atoms-button": {
+      "id": "atoms-button",
+      "name": "Button",
+      "path": "./src/components/ui/Button.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Button",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/ui/Button.tsx",
+        "actualName": "Button",
+        "exportName": "Button",
+        "props": {
+          "children": {
+            "required": true,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "variant": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"link\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"primary\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"secondary\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"tertiary\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"ghost\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"link\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"primary\"",
+              "computed": false
+            }
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"\"",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "atoms-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button variant=\"primary\">Save</Button>;",
+          "description": "Main call to action — one per view (e.g. \"Create Virtual Tag\", \"Save\")."
+        },
+        {
+          "id": "atoms-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Button variant=\"secondary\">Secondary</Button>;",
+          "description": "Emphasized alternative action — blue #1570ef outline, #175cd3 text."
+        },
+        {
+          "id": "atoms-button--tertiary",
+          "name": "Tertiary",
+          "snippet": "const Tertiary = () => <Button variant=\"tertiary\">Tertiary</Button>;",
+          "description": "Neutral action — #d0d5dd outline, #101828 text (e.g. \"Cancel\")."
+        },
+        {
+          "id": "atoms-button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Button variant=\"ghost\">Ghost</Button>;",
+          "description": "Borderless action for dense toolbars."
+        },
+        {
+          "id": "atoms-button--link-button",
+          "name": "Link",
+          "snippet": "const LinkButton = () => <Button variant=\"link\">Link button</Button>;",
+          "description": "Text-only action in link blue #175cd3."
+        },
+        {
+          "id": "atoms-button--with-chevron",
+          "name": "With Chevron",
+          "snippet": "const WithChevron = () => (\n  <div className=\"flex gap-4 items-center flex-wrap\">\n    <Button variant=\"primary\">\n      Create Virtual Tag\n      <ChevronDown16 white />\n    </Button>\n    <Button variant=\"tertiary\">\n      Group by\n      <ChevronDown16 />\n    </Button>\n  </div>\n);"
+        },
+        {
+          "id": "atoms-button--as-link",
+          "name": "As Link",
+          "snippet": "const AsLink = () => (\n  <div className=\"flex gap-4 items-center\">\n    <Button variant=\"link\">View all anomalies</Button>\n    <Button variant=\"link\">\n      Investigate in MegaBill\n      <ChevronDown16 />\n    </Button>\n  </div>\n);"
+        },
+        {
+          "id": "atoms-button--all-variants",
+          "name": "All Variants",
+          "snippet": "const AllVariants = () => (\n  <div className=\"flex gap-4 items-center flex-wrap\">\n    <Button variant=\"primary\">Primary</Button>\n    <Button variant=\"secondary\">Secondary</Button>\n    <Button variant=\"tertiary\">Tertiary</Button>\n    <Button variant=\"ghost\">Ghost</Button>\n    <Button variant=\"link\">Link</Button>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Button, ChevronDown16 } from \"finout-workshop\";"
+    },
+    "atoms-dropdown": {
+      "id": "atoms-dropdown",
+      "name": "Dropdown",
+      "path": "./src/components/ui/Dropdown.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Dropdown",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/ui/Dropdown.tsx",
+        "actualName": "Dropdown",
+        "exportName": "Dropdown",
+        "props": {
+          "trigger": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(open: boolean) => ReactNode",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "boolean"
+                    },
+                    "name": "open"
+                  }
+                ],
+                "return": {
+                  "name": "ReactNode"
+                }
+              }
+            },
+            "description": ""
+          },
+          "children": {
+            "required": true,
+            "tsType": {
+              "name": "union",
+              "raw": "ReactNode | ((close: () => void) => ReactNode)",
+              "elements": [
+                {
+                  "name": "ReactNode"
+                },
+                {
+                  "name": "unknown"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "align": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"left\" | \"right\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"left\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"left\"",
+              "computed": false
+            }
+          },
+          "panelClassName": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"\"",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "atoms-dropdown--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Dropdown trigger={() => <Select label=\"Group by\" width={160} />}>(<div className=\"flex flex-col gap-[2px]\">\n      <DropdownItem>Service</DropdownItem>\n      <DropdownItem>Account</DropdownItem>\n      <DropdownItem>Region</DropdownItem>\n      <DropdownItem>Team</DropdownItem>\n    </div>)</Dropdown>;",
+          "description": "Click the trigger to open the Menu panel; click anywhere outside to close."
+        },
+        {
+          "id": "atoms-dropdown--selected-item",
+          "name": "Selected Item",
+          "snippet": "const SelectedItem = () => <SelectedDemo />;"
+        },
+        {
+          "id": "atoms-dropdown--right-aligned",
+          "name": "Right Aligned",
+          "snippet": "const RightAligned = () => (\n  <div className=\"flex justify-end\">\n    <Dropdown\n      align=\"right\"\n      trigger={() => (\n        <Button variant=\"tertiary\">\n          Actions\n          <ChevronDown16 />\n        </Button>\n      )}\n    >\n      <div className=\"flex flex-col gap-[2px]\">\n        <DropdownItem>Rename</DropdownItem>\n        <DropdownItem>Duplicate</DropdownItem>\n        <DropdownItem>Delete</DropdownItem>\n      </div>\n    </Dropdown>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Button, ChevronDown16, Dropdown, DropdownItem, Select } from \"finout-workshop\";"
+    },
+    "atoms-toast": {
+      "id": "atoms-toast",
+      "name": "Toaster",
+      "path": "./src/components/ui/Toast.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Toaster",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/ui/Toast.tsx",
+        "actualName": "Toaster",
+        "exportName": "Toaster"
+      },
+      "stories": [
+        {
+          "id": "atoms-toast--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => (\n  <div className=\"flex gap-[12px] items-center flex-wrap\">\n    <span onClick={() => showToast(\"Anomaly alert saved\")}>\n      <Button variant=\"primary\">Show toast</Button>\n    </span>\n    <span\n      onClick={() =>\n        showToast(\"Virtual tag deleted\", {\n          undo: () => showToast(\"Virtual tag restored\"),\n        })\n      }\n    >\n      <Button variant=\"tertiary\">Show toast with Undo</Button>\n    </span>\n    <Toaster />\n  </div>\n);"
+        }
+      ],
+      "import": "import { Button, Toaster } from \"finout-workshop\";"
+    },
+    "molecules-filter-chip": {
+      "id": "molecules-filter-chip",
+      "name": "FilterChip",
+      "path": "./src/components/anomalies/FilterChip.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "FilterChip",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/anomalies/FilterChip.tsx",
+        "actualName": "FilterChip",
+        "exportName": "FilterChip",
+        "props": {
+          "children": {
+            "required": true,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "icon": {
+            "required": false,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "active": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Selected filter — reuses the switcher's active blue text (#1570ef).",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          }
+        }
+      },
+      "subcomponents": {
+        "SearchAnomalies": {
+          "name": "SearchAnomalies",
+          "path": "/Users/danielboaron/finout-workshop/src/components/anomalies/FilterChip.tsx",
+          "import": "import { SearchAnomalies } from \"finout-workshop\";",
+          "jsDocTags": {},
+          "reactDocgen": {
+            "description": "",
+            "methods": [],
+            "displayName": "SearchAnomalies",
+            "definedInFile": "/Users/danielboaron/finout-workshop/src/components/anomalies/FilterChip.tsx",
+            "actualName": "SearchAnomalies",
+            "exportName": "SearchAnomalies"
+          }
+        },
+        "DotsMenuButton": {
+          "name": "DotsMenuButton",
+          "path": "/Users/danielboaron/finout-workshop/src/components/anomalies/FilterChip.tsx",
+          "import": "import { DotsMenuButton } from \"finout-workshop\";",
+          "jsDocTags": {},
+          "reactDocgen": {
+            "description": "",
+            "methods": [],
+            "displayName": "DotsMenuButton",
+            "definedInFile": "/Users/danielboaron/finout-workshop/src/components/anomalies/FilterChip.tsx",
+            "actualName": "DotsMenuButton",
+            "exportName": "DotsMenuButton"
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "molecules-filter-chip--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FilterChip active={false}>Anomaly Type</FilterChip>;",
+          "description": "Resting chip — dark `#0d0d0d` label + caret."
+        },
+        {
+          "id": "molecules-filter-chip--active",
+          "name": "Active",
+          "snippet": "const Active = () => <FilterChip active>Severity</FilterChip>;",
+          "description": "Applied filter — label switches to the active blue `#1570ef`."
+        },
+        {
+          "id": "molecules-filter-chip--with-calendar-icon",
+          "name": "With Calendar Icon",
+          "snippet": "const WithCalendarIcon = () => <FilterChip active={false} icon={<CalendarIcon18 />}>Nov 13, 2025 - Dec 13, 2025</FilterChip>;",
+          "description": "Date-range chip with the leading 18px calendar icon."
+        },
+        {
+          "id": "molecules-filter-chip--search-field",
+          "name": "Search Field",
+          "snippet": "const SearchField = () => <SearchAnomalies />;",
+          "description": "The 225px anomalies search field (uncontrolled here; supports `value`/`onChange`)."
+        },
+        {
+          "id": "molecules-filter-chip--dots-menu",
+          "name": "Dots Menu",
+          "snippet": "const DotsMenu = () => <DotsMenuButton />;",
+          "description": "36px three-dots overflow-menu trigger from the right edge of the toolbar."
+        },
+        {
+          "id": "molecules-filter-chip--toolbar-row",
+          "name": "Toolbar Row",
+          "snippet": "const ToolbarRow = () => (\n  <div className=\"flex flex-wrap gap-[8px] items-center p-[24px]\">\n    <FilterChip icon={<CalendarIcon18 />}>Nov 13, 2025 - Dec 13, 2025</FilterChip>\n    <FilterSeparator />\n    <FilterChip active>Anomaly Type</FilterChip>\n    <FilterChip>Severity</FilterChip>\n    <FilterChip>Cost Center</FilterChip>\n    <FilterSeparator />\n    <SearchAnomalies />\n    <DotsMenuButton />\n  </div>\n);"
+        }
+      ],
+      "import": "import {\n    CalendarIcon18,\n    DotsMenuButton,\n    FilterChip,\n    FilterSeparator,\n    SearchAnomalies,\n} from \"finout-workshop\";"
+    },
+    "molecules-drawer": {
+      "id": "molecules-drawer",
+      "name": "Drawer",
+      "path": "./src/components/anomaly-form/Drawer.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Drawer",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/anomaly-form/Drawer.tsx",
+        "actualName": "Drawer",
+        "exportName": "Drawer",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "description": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "children": {
+            "required": true,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"\"",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "molecules-drawer--open",
+          "name": "Open",
+          "snippet": "const Open = () => <Drawer title=\"Alert name\">(<p className=\"font-sans font-normal leading-[20px] text-[14px] text-text-secondary\">Drawer body content — form fields render here.\n            </p>)</Drawer>;",
+          "description": "Default state — the drawer mounts open; click the chevron to collapse/expand."
+        },
+        {
+          "id": "molecules-drawer--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => <Drawer\n    title=\"Thresholds\"\n    description=\"Define when a cost deviation becomes an anomaly alert.\">(<p className=\"font-sans font-normal leading-[20px] text-[14px] text-text-secondary\">Drawer body content — form fields render here.\n            </p>)</Drawer>;",
+          "description": "With the optional 14/20 gray description under the title."
+        },
+        {
+          "id": "molecules-drawer--collapse-interaction",
+          "name": "Collapse Interaction",
+          "snippet": "const CollapseInteraction = () => <Drawer\n    title=\"Time interval\"\n    description=\"Collapsed via the play function — press the chevron to expand again.\">(<p className=\"font-sans font-normal leading-[20px] text-[14px] text-text-secondary\">Drawer body content — form fields render here.\n            </p>)</Drawer>;"
+        }
+      ],
+      "import": "import { Drawer } from \"finout-workshop\";"
+    },
+    "molecules-form-misc": {
+      "id": "molecules-form-misc",
+      "name": "FormMisc",
+      "path": "./src/components/anomaly-form/FormMisc.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n  4 | import { FormFooter } from \"./FormFooter\";\n  5 |\n> 6 | const meta = {\n    | ^\n  7 |   title: \"Molecules/Form Misc\",\n  8 |   parameters: { layout: \"padded\" },\n  9 | } satisfies Meta;\n\n./src/components/anomaly-form/FormMisc.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\nimport { AlertNameDrawer } from \"./AlertNameDrawer\";\nimport { TimeIntervalDrawer } from \"./TimeIntervalDrawer\";\nimport { FormFooter } from \"./FormFooter\";\n\nconst meta = {\n  title: \"Molecules/Form Misc\",\n  parameters: { layout: \"padded\" },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nexport const AlertName: Story = {\n  render: () => <AlertNameDrawer />,\n};\n\nexport const TimeInterval: Story = {\n  render: () => <TimeIntervalDrawer className=\"max-w-[698px]\" />,\n};\n\nexport const Footer: Story = {\n  parameters: { layout: \"fullscreen\" },\n  render: () => <FormFooter />,\n};\n"
+      },
+      "stories": [
+        {
+          "id": "molecules-form-misc--alert-name",
+          "name": "Alert Name",
+          "snippet": "const AlertName = () => <AlertNameDrawer />;"
+        },
+        {
+          "id": "molecules-form-misc--time-interval",
+          "name": "Time Interval",
+          "snippet": "const TimeInterval = () => <TimeIntervalDrawer className=\"max-w-[698px]\" />;"
+        },
+        {
+          "id": "molecules-form-misc--footer",
+          "name": "Footer",
+          "snippet": "const Footer = () => <FormFooter />;"
+        }
+      ],
+      "import": "import { AlertNameDrawer, FormFooter, TimeIntervalDrawer } from \"finout-workshop\";"
+    },
+    "molecules-form-sections": {
+      "id": "molecules-form-sections",
+      "name": "FormSections",
+      "path": "./src/components/anomaly-form/FormSections.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n  3 | import { UsageTypeDrawer } from \"./UsageTypeDrawer\";\n  4 |\n> 5 | const meta = {\n    | ^\n  6 |   title: \"Molecules/Form Sections\",\n  7 |   parameters: { layout: \"padded\" },\n  8 | } satisfies Meta;\n\n./src/components/anomaly-form/FormSections.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\nimport { AlertValuesDrawer } from \"./AlertValuesDrawer\";\nimport { UsageTypeDrawer } from \"./UsageTypeDrawer\";\n\nconst meta = {\n  title: \"Molecules/Form Sections\",\n  parameters: { layout: \"padded\" },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nexport const AlertValues: Story = {\n  render: () => <AlertValuesDrawer />,\n};\n\nexport const UsageType: Story = {\n  render: () => <UsageTypeDrawer />,\n};\n"
+      },
+      "stories": [
+        {
+          "id": "molecules-form-sections--alert-values",
+          "name": "Alert Values",
+          "snippet": "const AlertValues = () => <AlertValuesDrawer />;"
+        },
+        {
+          "id": "molecules-form-sections--usage-type",
+          "name": "Usage Type",
+          "snippet": "const UsageType = () => <UsageTypeDrawer />;"
+        }
+      ],
+      "import": "import { AlertValuesDrawer, UsageTypeDrawer } from \"finout-workshop\";"
+    },
+    "molecules-kpi-card": {
+      "id": "molecules-kpi-card",
+      "name": "KpiCard",
+      "path": "./src/components/home/KpiCard.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "KpiCard",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/home/KpiCard.tsx",
+        "actualName": "KpiCard",
+        "exportName": "KpiCard",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "caption": {
+            "required": true,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "icon": {
+            "required": true,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "value": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "delta": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ trend: KpiTrend; value: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": "trend",
+                    "value": {
+                      "name": "union",
+                      "raw": "\"down\" | \"up\"",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "\"down\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"up\""
+                        }
+                      ],
+                      "required": true
+                    }
+                  },
+                  {
+                    "key": "value",
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "previous": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "cta": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "ctaHref": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "When set, the CTA navigates (e.g. Investigate in MegaBill -> /megabill)"
+          },
+          "onCtaClick": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "CTA click handler when there is no ctaHref (e.g. Go to CostGuard toast)"
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"\"",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "molecules-kpi-card--monthly-cloud-spend",
+          "name": "Monthly Cloud Spend",
+          "snippet": "const MonthlyCloudSpend = () => <KpiCard\n    title=\"Monthly cloud spend\"\n    caption={<span>Time frame: Current Month</span>}\n    icon={<KpiTileDollar />}\n    value=\"$15,596\"\n    delta={{ trend: \"down\", value: \"7%\" }}\n    previous=\"$16,687 in previous month\"\n    cta=\"Investigate in MegaBill\"\n    ctaHref=\"/megabill\" />;",
+          "description": "Default card 1 — dollar tile, downward (green) 7% delta, MegaBill CTA."
+        },
+        {
+          "id": "molecules-kpi-card--avg-daily-spend",
+          "name": "Avg Daily Spend",
+          "snippet": "const AvgDailySpend = () => <KpiCard\n    title=\"Avg. daily spend\"\n    caption={<span>Time frame: Current Month</span>}\n    icon={<KpiTileDollar />}\n    value=\"$520\"\n    delta={{ trend: \"down\", value: \"7%\" }}\n    previous=\"$556 in previous month\"\n    cta=\"Investigate in MegaBill\"\n    ctaHref=\"/megabill\" />;",
+          "description": "Default card 2 — same anatomy at daily granularity."
+        },
+        {
+          "id": "molecules-kpi-card--projected-monthly-spend",
+          "name": "Projected Monthly Spend",
+          "snippet": "const ProjectedMonthlySpend = () => <KpiCard\n    title=\"Projected monthly spend\"\n    caption={<span>Projection Period: Current Month</span>}\n    icon={<KpiTileChartLine />}\n    value=\"$356,387\"\n    delta={{ trend: \"up\", value: \"3%\" }}\n    previous=\"$345,695 in previous month\"\n    cta=\"Investigate in MegaBill\"\n    ctaHref=\"/megabill\" />;",
+          "description": "Default card 3 — chart-line tile and an upward (red) delta: projected spend rising 3%."
+        },
+        {
+          "id": "molecules-kpi-card--monthly-potential-savings",
+          "name": "Monthly Potential Savings",
+          "snippet": "const MonthlyPotentialSavings = () => <>\n    <KpiCard\n        title=\"Monthly potential savings\"\n        caption={(<>\n          <span>Time resolution: </span>\n          <span className=\"bg-canvas flex items-center px-[6px] rounded-[8px]\">\n            <span className=\"font-medium text-text-primary\">Monthly</span>\n          </span>\n          <InfoIcon16 />\n        </>)}\n        icon={<KpiTileWavyCheck />}\n        value=\"$26,802\"\n        cta=\"Go to CostGuard\"\n        onCtaClick={() => showToast(\"CostGuard is next in the workshop 😉\")} />\n    <Toaster />\n</>;",
+          "description": "Default card 4 — rich caption (Monthly pill + info icon), no delta, toast CTA (click it!)."
+        },
+        {
+          "id": "molecules-kpi-card--anomalies",
+          "name": "Anomalies",
+          "snippet": "const Anomalies = () => <KpiCard\n    title=\"Anomalies\"\n    caption={<span>Time frame: Last 7 Days</span>}\n    icon={<KpiTileAnomaly />}\n    value=\"7\"\n    cta=\"Go to Anomalies\"\n    ctaHref=\"/anomalies\" />;",
+          "description": "Default card 5 — plain count value (no currency, no delta), Anomalies CTA."
+        },
+        {
+          "id": "molecules-kpi-card--custom-card",
+          "name": "Custom Card",
+          "snippet": "const CustomCard = () => <KpiCard\n    title=\"Custom KPI\"\n    caption={<span>Time frame: Last 30 Days</span>}\n    icon={<KpiTileDollar />}\n    value=\"$1,234\"\n    delta={{ trend: \"up\", value: \"12%\" }}\n    previous=\"$1,102 in previous period\"\n    cta=\"Investigate\"\n    ctaHref=\"/megabill\" />;"
+        }
+      ],
+      "import": "import {\n    InfoIcon16,\n    KpiCard,\n    KpiTileAnomaly,\n    KpiTileChartLine,\n    KpiTileDollar,\n    KpiTileWavyCheck,\n    Toaster,\n} from \"finout-workshop\";"
+    },
+    "molecules-product-card": {
+      "id": "molecules-product-card",
+      "name": "ProductCard",
+      "path": "./src/components/home/ProductCard.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "ProductCard",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/home/ProductCard.tsx",
+        "actualName": "ProductCard",
+        "exportName": "ProductCard",
+        "props": {
+          "icon": {
+            "required": true,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "count": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "description": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "cta": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "ctaHref": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "When set, the CTA navigates (e.g. Go to Virtual Tags -> /virtual-tags)"
+          },
+          "onCtaClick": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "CTA click handler when there is no ctaHref (e.g. toasts)"
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"\"",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "molecules-product-card--single-card",
+          "name": "Single Card",
+          "snippet": "const SingleCard = () => <ProductCard\n    icon={<ProductIconTag />}\n    title=\"Virtual Tags\"\n    count=\"50 Tags\"\n    description=\"Unify cloud cost management with Finout’s dynamic Virtual Tags\"\n    cta=\"Go to Virtual Tags\"\n    ctaHref=\"/virtual-tags\" />;",
+          "description": "Single card with a navigation CTA (`ctaHref` → /virtual-tags)."
+        },
+        {
+          "id": "molecules-product-card--with-toast-cta",
+          "name": "With Toast Cta",
+          "snippet": "const WithToastCta = () => <>\n    <ProductCard\n        icon={<ProductIconPieChart />}\n        title=\"Financial Plans\"\n        count=\"0 Plans\"\n        description=\"Plan annual cloud budgets and control costs with Finout\"\n        cta=\"Go to Financial Plans\"\n        onCtaClick={() => showToast(\"Opening Financial Plans…\")} />\n    <Toaster />\n</>;",
+          "description": "CTA without `ctaHref` — `onCtaClick` fires a toast (click it!)."
+        },
+        {
+          "id": "molecules-product-card--four-card-row",
+          "name": "Four Card Row",
+          "snippet": "const FourCardRow = () => (\n  <div className=\"p-[24px]\">\n    <ProductCardsRow cards={DEFAULT_PRODUCT_CARDS} />\n    <Toaster />\n  </div>\n);"
+        }
+      ],
+      "import": "import { ProductCard, ProductCardsRow, ProductIconPieChart, ProductIconTag, Toaster } from \"finout-workshop\";"
+    },
+    "molecules-projection-card": {
+      "id": "molecules-projection-card",
+      "name": "ProjectionCard",
+      "path": "./src/components/home/ProjectionCard.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "ProjectionCard",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/home/ProjectionCard.tsx",
+        "actualName": "ProjectionCard",
+        "exportName": "ProjectionCard",
+        "props": {
+          "logo": {
+            "required": true,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Year-end cost projection\"",
+              "computed": false
+            }
+          },
+          "caption": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Projection Period: Current Year\"",
+              "computed": false
+            }
+          },
+          "label": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Total Trend Projection\"",
+              "computed": false
+            }
+          },
+          "value": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "cta": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"\"",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "molecules-projection-card--aws",
+          "name": "Aws",
+          "snippet": "const Aws = () => <ProjectionCard logo={<AwsLogo />} value=\"$1,233,539\" cta=\"Go to AWS dashboard\" />;",
+          "description": "AWS projection — logo tile + default title/caption/label props."
+        },
+        {
+          "id": "molecules-projection-card--google-cloud",
+          "name": "Google Cloud",
+          "snippet": "const GoogleCloud = () => <ProjectionCard logo={<GcpLogo />} value=\"$267,732\" cta=\"Go to GCP dashboard\" />;",
+          "description": "Google Cloud projection."
+        },
+        {
+          "id": "molecules-projection-card--azure",
+          "name": "Azure",
+          "snippet": "const Azure = () => <ProjectionCard logo={<AzureLogo />} value=\"$367,123\" cta=\"Go to Azure dashboard\" />;",
+          "description": "Azure projection."
+        },
+        {
+          "id": "molecules-projection-card--open-ai",
+          "name": "Open Ai",
+          "snippet": "const OpenAi = () => <ProjectionCard logo={<OpenAiLogo />} value=\"$152,125\" cta=\"Go to OpenAI dashboard\" />;",
+          "description": "OpenAI projection — LLM spend is a first-class provider in Finout."
+        },
+        {
+          "id": "molecules-projection-card--four-card-row",
+          "name": "Four Card Row",
+          "snippet": "const FourCardRow = () => (\n  <div className=\"p-[24px]\">\n    <ProjectionCardsRow cards={DEFAULT_PROJECTION_CARDS} />\n  </div>\n);"
+        }
+      ],
+      "import": "import {\n    AwsLogo,\n    AzureLogo,\n    GcpLogo,\n    OpenAiLogo,\n    ProjectionCard,\n    ProjectionCardsRow,\n} from \"finout-workshop\";"
+    },
+    "molecules-search-input": {
+      "id": "molecules-search-input",
+      "name": "SearchInput",
+      "path": "./src/components/ui/Input.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "SearchInput",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/ui/Input.tsx",
+        "actualName": "SearchInput",
+        "exportName": "SearchInput",
+        "props": {
+          "placeholder": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Search\"",
+              "computed": false
+            }
+          },
+          "width": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "350",
+              "computed": false
+            }
+          },
+          "value": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "optional controlled value (pair with onChange)"
+          },
+          "onChange": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(value: string) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "value"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "molecules-search-input--default",
+          "name": "Default",
+          "snippet": "const Default = () => <SearchInput placeholder=\"Search\" width={350} />;",
+          "description": "Uncontrolled toolbar search at the default 350px width."
+        },
+        {
+          "id": "molecules-search-input--menu-width",
+          "name": "Menu Width",
+          "snippet": "const MenuWidth = () => <SearchInput placeholder=\"Search\" width={326} />;",
+          "description": "Narrow variant — the 326px size used inside the FolderMenu popover."
+        },
+        {
+          "id": "molecules-search-input--controlled-filtering",
+          "name": "Controlled Filtering",
+          "snippet": "const ControlledFiltering = () => <FilteringDemo />;"
+        },
+        {
+          "id": "molecules-search-input--table-toolbar",
+          "name": "Table Toolbar",
+          "snippet": "const TableToolbar = () => (\n  <div className=\"bg-surface-primary flex items-center justify-center p-[24px] w-full\">\n    <div className=\"flex flex-1 items-center justify-between min-w-px\">\n      <div className=\"flex gap-[8px] items-center\">\n        <SearchInput placeholder=\"Search\" />\n        <Select label=\"Folders\" />\n      </div>\n      <Button variant=\"primary\">\n        Create Virtual Tag\n        <ChevronDown16 white />\n      </Button>\n    </div>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Button, ChevronDown16, SearchInput, Select } from \"finout-workshop\";"
+    },
+    "molecules-select": {
+      "id": "molecules-select",
+      "name": "Select",
+      "path": "./src/components/ui/Select.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Select",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/ui/Select.tsx",
+        "actualName": "Select",
+        "exportName": "Select",
+        "props": {
+          "label": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "width": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "140",
+              "computed": false
+            }
+          },
+          "onClick": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "subcomponents": {
+        "FolderSelect": {
+          "name": "FolderSelect",
+          "path": "/Users/danielboaron/finout-workshop/src/components/ui/FolderSelect.tsx",
+          "import": "import { FolderSelect } from \"finout-workshop\";",
+          "jsDocTags": {},
+          "reactDocgen": {
+            "description": "",
+            "methods": [],
+            "displayName": "FolderSelect",
+            "definedInFile": "/Users/danielboaron/finout-workshop/src/components/ui/FolderSelect.tsx",
+            "actualName": "FolderSelect",
+            "exportName": "FolderSelect",
+            "props": {
+              "folders": {
+                "required": true,
+                "tsType": {
+                  "name": "Array",
+                  "elements": [
+                    {
+                      "name": "string"
+                    }
+                  ],
+                  "raw": "string[]"
+                },
+                "description": ""
+              },
+              "value": {
+                "required": false,
+                "tsType": {
+                  "name": "union",
+                  "raw": "string | null",
+                  "elements": [
+                    {
+                      "name": "string"
+                    },
+                    {
+                      "name": "null"
+                    }
+                  ]
+                },
+                "description": "currently selected folder name (null = no folder filter)",
+                "defaultValue": {
+                  "value": "null",
+                  "computed": false
+                }
+              },
+              "onChange": {
+                "required": false,
+                "tsType": {
+                  "name": "signature",
+                  "type": "function",
+                  "raw": "(folder: string | null) => void",
+                  "signature": {
+                    "arguments": [
+                      {
+                        "type": {
+                          "name": "union",
+                          "raw": "string | null",
+                          "elements": [
+                            {
+                              "name": "string"
+                            },
+                            {
+                              "name": "null"
+                            }
+                          ]
+                        },
+                        "name": "folder"
+                      }
+                    ],
+                    "return": {
+                      "name": "void"
+                    }
+                  }
+                },
+                "description": ""
+              },
+              "onNewFolder": {
+                "required": false,
+                "tsType": {
+                  "name": "signature",
+                  "type": "function",
+                  "raw": "() => void",
+                  "signature": {
+                    "arguments": [],
+                    "return": {
+                      "name": "void"
+                    }
+                  }
+                },
+                "description": ""
+              }
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "molecules-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Select label=\"Folders\" width={140} />;",
+          "description": "The bare trigger at its default 140px toolbar width."
+        },
+        {
+          "id": "molecules-select--custom-width",
+          "name": "Custom Width",
+          "snippet": "const CustomWidth = () => <Select label=\"Group by: Service\" width={200} />;",
+          "description": "Wider trigger with a contextual label."
+        },
+        {
+          "id": "molecules-select--with-folder-menu",
+          "name": "With Folder Menu",
+          "snippet": "const WithFolderMenu = () => <FolderSelectDemo />;"
+        }
+      ],
+      "import": "import { FolderSelect, Select, Toaster } from \"finout-workshop\";"
+    },
+    "organisms-anomaly-card": {
+      "id": "organisms-anomaly-card",
+      "name": "AnomalyCard",
+      "path": "./src/components/anomalies/AnomalyCard.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "AnomalyCard",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/anomalies/AnomalyCard.tsx",
+        "actualName": "AnomalyCard",
+        "exportName": "AnomalyCard",
+        "props": {
+          "date": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Sunday, May 24, 2026\"",
+              "computed": false
+            }
+          },
+          "title": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Anthropic Tokens\"",
+              "computed": false
+            }
+          },
+          "deltaLabel": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"+3,380 Tokens\"",
+              "computed": false
+            }
+          },
+          "deltaPct": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"9%\"",
+              "computed": false
+            }
+          },
+          "expected": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"37,557 Tokens\"",
+              "computed": false
+            }
+          },
+          "actual": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"40,937 Tokens\"",
+              "computed": false
+            }
+          },
+          "usageType": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Anthropic - Tokens\"",
+              "computed": false
+            }
+          },
+          "costCenter": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Global\"",
+              "computed": false
+            }
+          },
+          "intervalA": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"1 day\"",
+              "computed": false
+            }
+          },
+          "intervalB": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"6 days\"",
+              "computed": false
+            }
+          },
+          "scopeTag": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"CostCenter: Anthropic\"",
+              "computed": false
+            }
+          },
+          "builtIn": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "True only on the seeded Figma card — user-created alerts omit it."
+          },
+          "comments": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "string"
+                }
+              ],
+              "raw": "string[]"
+            },
+            "description": "Comment texts appended via \"Add comment\" (stored on the card object).",
+            "defaultValue": {
+              "value": "[]",
+              "computed": false
+            }
+          },
+          "onInvestigate": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "onEdit": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "onDelete": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "onComment": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(text: string) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "text"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "organisms-anomaly-card--default",
+          "name": "Default",
+          "snippet": "const Default = () => <InteractiveAnomalyCard />;"
+        },
+        {
+          "id": "organisms-anomaly-card--with-comments",
+          "name": "With Comments",
+          "snippet": "const WithComments = () => <AnomalyCard\n    comments={[\"Flagged to the platform team — spike lines up with the batch eval run.\", \"Threshold review scheduled for Monday.\"]} />;"
+        }
+      ],
+      "import": "import { AnomalyCard, Toaster } from \"finout-workshop\";"
+    },
+    "organisms-alert-values-drawer": {
+      "id": "organisms-alert-values-drawer",
+      "name": "AlertValuesDrawer",
+      "path": "./src/components/anomaly-form/AlertValuesDrawer.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "AlertValuesDrawer",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/anomaly-form/AlertValuesDrawer.tsx",
+        "actualName": "AlertValuesDrawer",
+        "exportName": "AlertValuesDrawer"
+      },
+      "stories": [
+        {
+          "id": "organisms-alert-values-drawer--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AlertValuesDrawer vendor=\"Anthropic\" onVendorChange={(v: string) => showToast(`Vendor set to ${v}`)} />\n);"
+        }
+      ],
+      "import": "import { AlertValuesDrawer, Toaster } from \"finout-workshop\";"
+    },
+    "organisms-thresholds-drawer": {
+      "id": "organisms-thresholds-drawer",
+      "name": "ThresholdsDrawer",
+      "path": "./src/components/anomaly-form/ThresholdsDrawer.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "ThresholdsDrawer",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/anomaly-form/ThresholdsDrawer.tsx",
+        "actualName": "ThresholdsDrawer",
+        "exportName": "ThresholdsDrawer"
+      },
+      "stories": [
+        {
+          "id": "organisms-thresholds-drawer--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div className=\"bg-[#f9fafb] p-[24px]\">\n    <ThresholdsDrawer />\n  </div>\n);"
+        }
+      ],
+      "import": "import { ThresholdsDrawer } from \"finout-workshop\";"
+    },
+    "organisms-monthly-cost-chart": {
+      "id": "organisms-monthly-cost-chart",
+      "name": "MonthlyCostChart",
+      "path": "./src/components/home/HomeCards.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "MonthlyCostChart",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/home/MonthlyCostChart.tsx",
+        "actualName": "MonthlyCostChart",
+        "exportName": "MonthlyCostChart",
+        "props": {
+          "data": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "signature",
+                  "type": "object",
+                  "raw": "{\n  month: string;\n  /** \"up\" renders the stack above the $0 line, \"down\" below it */\n  direction: \"up\" | \"down\";\n  /** Segment heights in px, one per CHART_SERIES entry (AWS → Oracle Cloud) */\n  heights: number[];\n}",
+                  "signature": {
+                    "properties": [
+                      {
+                        "key": "month",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      },
+                      {
+                        "key": "direction",
+                        "value": {
+                          "name": "union",
+                          "raw": "\"up\" | \"down\"",
+                          "elements": [
+                            {
+                              "name": "literal",
+                              "value": "\"up\""
+                            },
+                            {
+                              "name": "literal",
+                              "value": "\"down\""
+                            }
+                          ],
+                          "required": true
+                        },
+                        "description": "\"up\" renders the stack above the $0 line, \"down\" below it"
+                      },
+                      {
+                        "key": "heights",
+                        "value": {
+                          "name": "Array",
+                          "elements": [
+                            {
+                              "name": "number"
+                            }
+                          ],
+                          "raw": "number[]",
+                          "required": true
+                        },
+                        "description": "Segment heights in px, one per CHART_SERIES entry (AWS → Oracle Cloud)"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "raw": "MonthlyCostDatum[]"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[\n  { month: \"Feb. 25\", direction: \"down\", heights: [10, 5, 7, 8, 8, 4, 5, 8] },\n  { month: \"Mar. 25\", direction: \"up\", heights: [7, 7, 7, 8, 8, 4, 5, 5] },\n  { month: \"Apr. 25\", direction: \"down\", heights: [10, 10, 7, 8, 8, 4, 5, 11] },\n  { month: \"May. 25\", direction: \"up\", heights: [7, 7, 7, 8, 8, 4, 5, 5] },\n  { month: \"Jun 25\", direction: \"up\", heights: [7, 7, 7, 8, 8, 4, 5, 5] },\n  { month: \"Jul. 25\", direction: \"down\", heights: [10, 7, 7, 5, 8, 4, 5, 6] },\n  { month: \"Aug. 25\", direction: \"down\", heights: [10, 10, 7, 8, 8, 4, 5, 11] },\n  { month: \"Sep. 25\", direction: \"up\", heights: [7, 7, 7, 8, 8, 4, 5, 5] },\n  { month: \"Oct. 25\", direction: \"down\", heights: [10, 10, 7, 8, 8, 4, 5, 11] },\n]",
+              "computed": false
+            }
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"\"",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "organisms-monthly-cost-chart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div className=\"bg-[#f9fafb] p-[24px]\">\n    <MonthlyCostChart />\n  </div>\n);"
+        }
+      ],
+      "import": "import { MonthlyCostChart } from \"finout-workshop\";"
+    },
+    "organisms-home-header": {
+      "id": "organisms-home-header",
+      "name": "HomeHeader",
+      "path": "./src/components/home/HomeHeader.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n  3 | import { GreetingHeader } from \"./GreetingHeader\";\n  4 |\n> 5 | const meta = {\n    | ^\n  6 |   title: \"Organisms/Home Header\",\n  7 |   parameters: {\n  8 |     layout: \"fullscreen\",\n\n./src/components/home/HomeHeader.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\nimport { HomeTopBar } from \"./HomeTopBar\";\nimport { GreetingHeader } from \"./GreetingHeader\";\n\nconst meta = {\n  title: \"Organisms/Home Header\",\n  parameters: {\n    layout: \"fullscreen\",\n    docs: {\n      description: {\n        component:\n          \"Header organisms of the Home overview screen — Figma \\\"Home page\\\" → top bar + greeting block. HomeTopBar is the slim 47px utility strip (currency + user menu, reproduced from the Figma export images). GreetingHeader greets the user and carries the persona switcher (FinOps / Engineer / Finance / Executive) whose selection is stored in the demo store and re-tailors the dashboard content below it. The KPI cards row that sits under this header is documented separately under Molecules/KPI Card.\",\n      },\n    },\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nexport const TopBar: Story = {\n  render: () => <HomeTopBar />,\n};\n\nexport const Greeting: Story = {\n  render: () => (\n    <div className=\"bg-white p-[24px]\">\n      <GreetingHeader />\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "organisms-home-header--top-bar",
+          "name": "Top Bar",
+          "snippet": "const TopBar = () => <HomeTopBar />;"
+        },
+        {
+          "id": "organisms-home-header--greeting",
+          "name": "Greeting",
+          "snippet": "const Greeting = () => (\n  <div className=\"bg-white p-[24px]\">\n    <GreetingHeader />\n  </div>\n);"
+        }
+      ],
+      "import": "import { GreetingHeader, HomeTopBar } from \"finout-workshop\";"
+    },
+    "organisms-home-tables": {
+      "id": "organisms-home-tables",
+      "name": "HomeTables",
+      "path": "./src/components/home/HomeTables.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n   5 | import { RecentActivityCard } from \"./RecentActivityCard\";\n   6 |\n>  7 | const meta = {\n     | ^\n   8 |   title: \"Organisms/Home Tables\",\n   9 |   parameters: {\n  10 |     layout: \"fullscreen\",\n\n./src/components/home/HomeTables.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\nimport { CostCentersCard } from \"./CostCentersCard\";\nimport { RecommendationsCard } from \"./RecommendationsCard\";\nimport { TopSpendCard } from \"./TopSpendCard\";\nimport { RecentActivityCard } from \"./RecentActivityCard\";\n\nconst meta = {\n  title: \"Organisms/Home Tables\",\n  parameters: {\n    layout: \"fullscreen\",\n    docs: {\n      description: {\n        component:\n          \"Table and list widgets of the Home dashboard — Figma \\\"Home page\\\" → `.local_homepage_content`. These use the home-local table primitives (header 44px #eaecf0 / cells 54px / rounded-12 shell), deliberately distinct from the list-screen table in `src/components/table`. CostCenters' \\\"Total Cost\\\" header is sortable — clicking it cycles the sort and flips the arrow — and its per-row \\\"Explore\\\" action buttons navigate to /megabill via the Next router. Recommendations, TopSpend and RecentActivity are narrower widgets sized to their Figma card widths (858 / 443 / 443).\",\n      },\n    },\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nexport const CostCenters: Story = {\n  render: () => (\n    <div className=\"bg-[#f9fafb] p-[24px]\">\n      <CostCentersCard />\n    </div>\n  ),\n};\n\nexport const Recommendations: Story = {\n  render: () => (\n    <div className=\"bg-[#f9fafb] p-[24px] max-w-[858px]\">\n      <RecommendationsCard />\n    </div>\n  ),\n};\n\nexport const TopSpend: Story = {\n  render: () => (\n    <div className=\"bg-[#f9fafb] p-[24px] max-w-[443px]\">\n      <TopSpendCard />\n    </div>\n  ),\n};\n\nexport const RecentActivity: Story = {\n  render: () => (\n    <div className=\"bg-[#f9fafb] p-[24px] max-w-[443px]\">\n      <RecentActivityCard />\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "organisms-home-tables--cost-centers",
+          "name": "Cost Centers",
+          "snippet": "const CostCenters = () => (\n  <div className=\"bg-[#f9fafb] p-[24px]\">\n    <CostCentersCard />\n  </div>\n);"
+        },
+        {
+          "id": "organisms-home-tables--recommendations",
+          "name": "Recommendations",
+          "snippet": "const Recommendations = () => (\n  <div className=\"bg-[#f9fafb] p-[24px] max-w-[858px]\">\n    <RecommendationsCard />\n  </div>\n);"
+        },
+        {
+          "id": "organisms-home-tables--top-spend",
+          "name": "Top Spend",
+          "snippet": "const TopSpend = () => (\n  <div className=\"bg-[#f9fafb] p-[24px] max-w-[443px]\">\n    <TopSpendCard />\n  </div>\n);"
+        },
+        {
+          "id": "organisms-home-tables--recent-activity",
+          "name": "Recent Activity",
+          "snippet": "const RecentActivity = () => (\n  <div className=\"bg-[#f9fafb] p-[24px] max-w-[443px]\">\n    <RecentActivityCard />\n  </div>\n);"
+        }
+      ],
+      "import": "import { CostCentersCard, RecentActivityCard, RecommendationsCard, TopSpendCard } from \"finout-workshop\";"
+    },
+    "organisms-megabill-bars": {
+      "id": "organisms-megabill-bars",
+      "name": "MegaBillBars",
+      "path": "./src/components/megabill/MegaBillBars.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n  3 | import { MegaBillToolbar } from \"./MegaBillToolbar\";\n  4 |\n> 5 | const meta = {\n    | ^\n  6 |   title: \"Organisms/MegaBill Bars\",\n  7 |   parameters: {\n  8 |     layout: \"fullscreen\",\n\n./src/components/megabill/MegaBillBars.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\nimport { MegaBillTopBar } from \"./MegaBillTopBar\";\nimport { MegaBillToolbar } from \"./MegaBillToolbar\";\n\nconst meta = {\n  title: \"Organisms/MegaBill Bars\",\n  parameters: {\n    layout: \"fullscreen\",\n    docs: {\n      description: {\n        component:\n          \"The two control bars that top the MegaBill screen — Figma nodes 1:13878 (\\\"Top nav\\\", 1463x68) and 1:13879 (toolbar row, 1439x70). MegaBillTopBar holds the Views select (saved views dropdown) plus Save/Clear link buttons that sit at 30% opacity until the view state is dirty; MegaBillToolbar carries the Filters / aggregation (Daily) / date-range chips, the Cost|Usage switcher, and the Display / X-Axis / Amortized Cost selects — every chip is a real Dropdown. Both bars are controllable via props (driven by MegaBillPageClient on the screen) and fall back to internal state when rendered standalone, as here.\",\n      },\n    },\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nexport const TopBar: Story = {\n  render: () => <MegaBillTopBar />,\n};\n\nexport const Toolbar: Story = {\n  render: () => (\n    <div className=\"p-[16px]\">\n      <MegaBillToolbar />\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "organisms-megabill-bars--top-bar",
+          "name": "Top Bar",
+          "snippet": "const TopBar = () => <MegaBillTopBar />;"
+        },
+        {
+          "id": "organisms-megabill-bars--toolbar",
+          "name": "Toolbar",
+          "snippet": "const Toolbar = () => (\n  <div className=\"p-[16px]\">\n    <MegaBillToolbar />\n  </div>\n);"
+        }
+      ],
+      "import": "import { MegaBillToolbar, MegaBillTopBar } from \"finout-workshop\";"
+    },
+    "organisms-megabill-chart": {
+      "id": "organisms-megabill-chart",
+      "name": "MegaBillChartSection",
+      "path": "./src/components/megabill/MegaBillChart.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "MegaBillChartSection",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/megabill/MegaBillChart.tsx",
+        "actualName": "MegaBillChartSection",
+        "exportName": "MegaBillChartSection",
+        "props": {
+          "data": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "signature",
+                  "type": "object",
+                  "raw": "{\n  /** Value per series entry (default: AWS → Custom Cost); 0 renders nothing. */\n  values: number[];\n}",
+                  "signature": {
+                    "properties": [
+                      {
+                        "key": "values",
+                        "value": {
+                          "name": "Array",
+                          "elements": [
+                            {
+                              "name": "number"
+                            }
+                          ],
+                          "raw": "number[]",
+                          "required": true
+                        },
+                        "description": "Value per series entry (default: AWS → Custom Cost); 0 renders nothing."
+                      }
+                    ]
+                  }
+                }
+              ],
+              "raw": "MegaBillBarDatum[]"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "Array.from({ length: 28 }, (_, i) => ({\n  values: i === 6 ? SHORT : i === 15 ? TALL : NORMAL,\n}))",
+              "computed": true
+            }
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"\"",
+              "computed": false
+            }
+          },
+          "series": {
+            "required": false,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": "Displayed series (legend + stack order). Default: the 10 cost series.",
+            "defaultValue": {
+              "value": "[\n  { label: \"AWS\", color: \"#9400D3\" },\n  { label: \"GCP\", color: \"#1D90FF\" },\n  { label: \"Kubernetes\", color: \"#F08080\" },\n  { label: \"Datadog\", color: \"#707F90\" },\n  { label: \"Azure\", color: \"#2E8B58\" },\n  { label: \"Oracle Cloud\", color: \"#006400\" },\n  { label: \"OpenAI\", color: \"#F4A461\" },\n  { label: \"Snowflake\", color: \"#800080\" },\n  { label: \"Databricks\", color: \"#DDA1DD\" },\n  { label: \"Custom Cost\", color: \"#DB7092\" },\n]",
+              "computed": false
+            }
+          },
+          "xLabels": {
+            "required": false,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[\n  \"Sep 17\",\n  \"Sep 20\",\n  \"Sep 23\",\n  \"Sep 26\",\n  \"Sep 29\",\n  \"Oct 02\",\n  \"Oct 05\",\n  \"Oct 08\",\n  \"Oct 11\",\n  \"Oct 14\",\n]",
+              "computed": false
+            }
+          },
+          "yLabels": {
+            "required": false,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[\"$800k\", \"$600k\", \"$400k\", \"$200k\", \"0\"]",
+              "computed": false
+            }
+          },
+          "pxPerUnit": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "Pixels per data unit (57px per y-axis step). Default: $200k steps.",
+            "defaultValue": {
+              "value": "57 / 200_000",
+              "computed": false
+            }
+          },
+          "rotateXLabels": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Rotate x labels (Service pivot).",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "metrics": {
+            "required": false,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": "KPI strip items. Default: the cost KPIs.",
+            "defaultValue": {
+              "value": "[\n  { label: \"Total Cost\", value: \"$10,444,851\" },\n  { label: \"Share of Total Cost\", value: \"100%\" },\n  { label: \"Average Daily Cost\", value: \"$348,162\" },\n]",
+              "computed": false
+            }
+          },
+          "hiddenSeries": {
+            "required": false,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": "Controlled legend-hidden series; falls back to internal state."
+          },
+          "onToggleSeries": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(label: string) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "label"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "onToggleAll": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(hideAll: boolean) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "boolean"
+                    },
+                    "name": "hideAll"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Unselect all / Select all (true = hide all displayed series)."
+          },
+          "chartType": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"line\" | \"bar\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"line\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"bar\""
+                }
+              ]
+            },
+            "description": ""
+          },
+          "onChartTypeChange": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(type: \"line\" | \"bar\") => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "\"line\" | \"bar\"",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "\"line\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"bar\""
+                        }
+                      ]
+                    },
+                    "name": "type"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "groupTag": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "string | null",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": "Group By tag; null = tag removed. Falls back to internal state."
+          },
+          "groupOptions": {
+            "required": false,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[\"Global Cost Center\", \"Service\", \"Team\"]",
+              "computed": false
+            }
+          },
+          "onGroupChange": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(group: string | null) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "string | null",
+                      "elements": [
+                        {
+                          "name": "string"
+                        },
+                        {
+                          "name": "null"
+                        }
+                      ]
+                    },
+                    "name": "group"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "onDownloadCsv": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Download / Export CSV action; falls back to serializing the chart data."
+          },
+          "onCopyData": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Copy data action; falls back to copying the chart data JSON."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "organisms-megabill-chart--default",
+          "name": "Default",
+          "snippet": "const Default = () => <MegaBillChartSection />;"
+        }
+      ],
+      "import": "import { MegaBillChartSection } from \"finout-workshop\";"
+    },
+    "organisms-megabill-table": {
+      "id": "organisms-megabill-table",
+      "name": "MegaBillTable",
+      "path": "./src/components/megabill/MegaBillTable.stories.tsx",
+      "jsDocTags": {},
+      "description": "MegaBill pivot table: Name | date | date | Total cost | Previous perios total\ncost [sic — typo kept from Figma] | Percentage of total cost.\nFixed column widths per Figma (243/166/166/221); last two columns flex-1.\nH-scrolls below 1200px per the layout contract.",
+      "reactDocgen": {
+        "description": "MegaBill pivot table: Name | date | date | Total cost | Previous perios total\ncost [sic — typo kept from Figma] | Percentage of total cost.\nFixed column widths per Figma (243/166/166/221); last two columns flex-1.\nH-scrolls below 1200px per the layout contract.",
+        "methods": [],
+        "displayName": "MegaBillTable",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/megabill/MegaBillTable.tsx",
+        "actualName": "MegaBillTable",
+        "exportName": "MegaBillTable",
+        "props": {
+          "rows": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "signature",
+                  "type": "object",
+                  "raw": "{\n  name: string;\n  /** value for the first date column */\n  date1: string;\n  /** value for the second date column */\n  date2: string;\n  totalCost: string;\n  previous: MegaBillDelta;\n  pctOfTotal: string;\n}",
+                  "signature": {
+                    "properties": [
+                      {
+                        "key": "name",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      },
+                      {
+                        "key": "date1",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        },
+                        "description": "value for the first date column"
+                      },
+                      {
+                        "key": "date2",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        },
+                        "description": "value for the second date column"
+                      },
+                      {
+                        "key": "totalCost",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      },
+                      {
+                        "key": "previous",
+                        "value": {
+                          "name": "signature",
+                          "type": "object",
+                          "raw": "{ value: string; pct: string }",
+                          "signature": {
+                            "properties": [
+                              {
+                                "key": "value",
+                                "value": {
+                                  "name": "string",
+                                  "required": true
+                                }
+                              },
+                              {
+                                "key": "pct",
+                                "value": {
+                                  "name": "string",
+                                  "required": true
+                                }
+                              }
+                            ]
+                          },
+                          "required": true
+                        }
+                      },
+                      {
+                        "key": "pctOfTotal",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "raw": "MegaBillRow[]"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[\n  { name: \"AWS\", date1: \"$1,234\", date2: \"$1,234\", totalCost: \"$1,234\", previous: DELTA, pctOfTotal: \"56%\" },\n  { name: \"Kubernetes\", date1: \"$1,234\", date2: \"$1,234\", totalCost: \"$1,234\", previous: DELTA, pctOfTotal: \"31%\" },\n  { name: \"Datadog\", date1: \"$1,234\", date2: \"$1,234\", totalCost: \"$1,234\", previous: DELTA, pctOfTotal: \"8%\" },\n  { name: \"GCP\", date1: \"$1,234\", date2: \"$1,234\", totalCost: \"$1,234\", previous: DELTA, pctOfTotal: \"4%\" },\n  { name: \"CircleCI\", date1: \"$1,234\", date2: \"$1,234\", totalCost: \"$1,234\", previous: DELTA, pctOfTotal: \"0.586%\" },\n  { name: \"Untagged\", date1: \"$1,234\", date2: \"$1,234\", totalCost: \"$1,234\", previous: DELTA, pctOfTotal: \"0.267%\" },\n]",
+              "computed": false
+            }
+          },
+          "dateHeaders": {
+            "required": false,
+            "tsType": {
+              "name": "tuple",
+              "raw": "[string, string]",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "string"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[\"Jul 11, 2026\", \"Jul 12, 2026\"]",
+              "computed": false
+            }
+          },
+          "baseRows": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "signature",
+                  "type": "object",
+                  "raw": "{\n  name: string;\n  /** value for the first date column */\n  date1: string;\n  /** value for the second date column */\n  date2: string;\n  totalCost: string;\n  previous: MegaBillDelta;\n  pctOfTotal: string;\n}",
+                  "signature": {
+                    "properties": [
+                      {
+                        "key": "name",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      },
+                      {
+                        "key": "date1",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        },
+                        "description": "value for the first date column"
+                      },
+                      {
+                        "key": "date2",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        },
+                        "description": "value for the second date column"
+                      },
+                      {
+                        "key": "totalCost",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      },
+                      {
+                        "key": "previous",
+                        "value": {
+                          "name": "signature",
+                          "type": "object",
+                          "raw": "{ value: string; pct: string }",
+                          "signature": {
+                            "properties": [
+                              {
+                                "key": "value",
+                                "value": {
+                                  "name": "string",
+                                  "required": true
+                                }
+                              },
+                              {
+                                "key": "pct",
+                                "value": {
+                                  "name": "string",
+                                  "required": true
+                                }
+                              }
+                            ]
+                          },
+                          "required": true
+                        }
+                      },
+                      {
+                        "key": "pctOfTotal",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "raw": "MegaBillRow[]"
+            },
+            "description": "Pre-column-filter rows (funnel menus list their values). Default: rows."
+          },
+          "columnFilters": {
+            "required": false,
+            "tsType": {
+              "name": "Partial",
+              "elements": [
+                {
+                  "name": "Record",
+                  "elements": [
+                    {
+                      "name": "union",
+                      "raw": "\"name\" | \"date1\" | \"date2\" | \"totalCost\" | \"previous\" | \"pctOfTotal\"",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "\"name\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"date1\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"date2\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"totalCost\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"previous\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"pctOfTotal\""
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Array",
+                      "elements": [
+                        {
+                          "name": "string"
+                        }
+                      ],
+                      "raw": "string[]"
+                    }
+                  ],
+                  "raw": "Record<MegaBillColumnKey, string[]>"
+                }
+              ],
+              "raw": "Partial<Record<MegaBillColumnKey, string[]>>"
+            },
+            "description": "Per-column UNCHECKED funnel values."
+          },
+          "onToggleColumnValue": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(col: MegaBillColumnKey, value: string) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "\"name\" | \"date1\" | \"date2\" | \"totalCost\" | \"previous\" | \"pctOfTotal\"",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "\"name\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"date1\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"date2\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"totalCost\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"previous\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"pctOfTotal\""
+                        }
+                      ]
+                    },
+                    "name": "col"
+                  },
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "value"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "sort": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "{ col: MegaBillColumnKey; dir: \"asc\" | \"desc\" } | null",
+              "elements": [
+                {
+                  "name": "signature",
+                  "type": "object",
+                  "raw": "{ col: MegaBillColumnKey; dir: \"asc\" | \"desc\" }",
+                  "signature": {
+                    "properties": [
+                      {
+                        "key": "col",
+                        "value": {
+                          "name": "union",
+                          "raw": "\"name\" | \"date1\" | \"date2\" | \"totalCost\" | \"previous\" | \"pctOfTotal\"",
+                          "elements": [
+                            {
+                              "name": "literal",
+                              "value": "\"name\""
+                            },
+                            {
+                              "name": "literal",
+                              "value": "\"date1\""
+                            },
+                            {
+                              "name": "literal",
+                              "value": "\"date2\""
+                            },
+                            {
+                              "name": "literal",
+                              "value": "\"totalCost\""
+                            },
+                            {
+                              "name": "literal",
+                              "value": "\"previous\""
+                            },
+                            {
+                              "name": "literal",
+                              "value": "\"pctOfTotal\""
+                            }
+                          ],
+                          "required": true
+                        }
+                      },
+                      {
+                        "key": "dir",
+                        "value": {
+                          "name": "union",
+                          "raw": "\"asc\" | \"desc\"",
+                          "elements": [
+                            {
+                              "name": "literal",
+                              "value": "\"asc\""
+                            },
+                            {
+                              "name": "literal",
+                              "value": "\"desc\""
+                            }
+                          ],
+                          "required": true
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "null",
+              "computed": false
+            }
+          },
+          "onSortChange": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(col: MegaBillColumnKey, dir: \"asc\" | \"desc\" | null) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "\"name\" | \"date1\" | \"date2\" | \"totalCost\" | \"previous\" | \"pctOfTotal\"",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "\"name\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"date1\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"date2\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"totalCost\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"previous\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"pctOfTotal\""
+                        }
+                      ]
+                    },
+                    "name": "col"
+                  },
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "\"asc\" | \"desc\" | null",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "\"asc\""
+                        },
+                        {
+                          "name": "literal",
+                          "value": "\"desc\""
+                        },
+                        {
+                          "name": "null"
+                        }
+                      ]
+                    },
+                    "name": "dir"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "organisms-megabill-table--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div className=\"bg-[#f9fafb] p-[24px]\">\n    <div className=\"bg-white\">\n      <MegaBillActionsRow />\n      <InteractiveMegaBillTable />\n    </div>\n    <Toaster />\n  </div>\n);"
+        }
+      ],
+      "import": "import { MegaBillActionsRow, MegaBillTable, Toaster } from \"finout-workshop\";"
+    },
+    "organisms-navigation-bars": {
+      "id": "organisms-navigation-bars",
+      "name": "NavigationBars",
+      "path": "./src/components/navigation/Navigation.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n   7 | import { Toaster, showToast } from \"@/components/ui/Toast\";\n   8 |\n>  9 | const meta = {\n     | ^\n  10 |   title: \"Organisms/Navigation Bars\",\n  11 |   parameters: {\n  12 |     layout: \"fullscreen\",\n\n./src/components/navigation/Navigation.stories.tsx:\nimport { useState } from \"react\";\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\nimport { TopNav } from \"./TopNav\";\nimport { PageTitleBar } from \"./PageTitleBar\";\nimport { Tabs } from \"./Tabs\";\nimport { BackLink } from \"@/components/anomaly-form/BackLink\";\nimport { Toaster, showToast } from \"@/components/ui/Toast\";\n\nconst meta = {\n  title: \"Organisms/Navigation Bars\",\n  parameters: {\n    layout: \"fullscreen\",\n    docs: {\n      description: {\n        component:\n          \"The three stacked header bars that top every list screen — Figma nodes 0:75861 (Top nav), 0:75862 (2nd level page title) and 0:75863 (3rd level tabs), each 68px tall on a white surface. TopNav's \\\"Share Link\\\" copies the current URL to the clipboard and confirms with a toast, the home icon is a real Next link to `/`, and the bar supports a `compact` variant (home + avatar + chevron only) plus a `left` slot used by the anomaly form for its \\\"Back to Anomalies\\\" link. Tabs are controlled via `activeIndex`/`onTabChange` (active tab gets a 2px #1570ef bottom border and each tab carries a gray Geist counter pill); FullHeader shows the composed three-bar stack exactly as the Virtual Tags screen uses it.\",\n      },\n    },\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nexport const TopNavBar: Story = {\n  render: () => (\n    <>\n      <TopNav />\n      <Toaster />\n    </>\n  ),\n};\n\nexport const TopNavCompact: Story = {\n  render: () => <TopNav compact />,\n};\n\nexport const TopNavWithBackLink: Story = {\n  render: () => (\n    <>\n      <TopNav\n        compact\n        left={<BackLink onClick={() => showToast(\"Would navigate back to /anomalies\")} />}\n      />\n      <Toaster />\n    </>\n  ),\n};\n\nexport const PageTitle: Story = {\n  render: () => <PageTitleBar title=\"Virtual Tags\" linkLabel=\"Learn about Virtual Tags\" />,\n};\n\nconst TABS = [\n  { label: \"All\", count: 73 },\n  { label: \"Custom Virtual Tags\", count: 40 },\n  { label: \"Finout Virtual Tags\", count: 25 },\n];\n\nfunction InteractiveTabs() {\n  const [active, setActive] = useState(0);\n  return <Tabs items={TABS} activeIndex={active} onTabChange={setActive} />;\n}\n\nexport const TabsBar: Story = {\n  render: () => <InteractiveTabs />,\n};\n\nexport const FullHeader: Story = {\n  render: () => (\n    <div className=\"flex flex-col w-full\">\n      <TopNav />\n      <PageTitleBar title=\"Virtual Tags\" linkLabel=\"Learn about Virtual Tags\" />\n      <Tabs items={TABS} />\n      <Toaster />\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "organisms-navigation-bars--top-nav-bar",
+          "name": "Top Nav Bar",
+          "snippet": "const TopNavBar = () => (\n  <>\n    <TopNav />\n    <Toaster />\n  </>\n);"
+        },
+        {
+          "id": "organisms-navigation-bars--top-nav-compact",
+          "name": "Top Nav Compact",
+          "snippet": "const TopNavCompact = () => <TopNav compact />;"
+        },
+        {
+          "id": "organisms-navigation-bars--top-nav-with-back-link",
+          "name": "Top Nav With Back Link",
+          "snippet": "const TopNavWithBackLink = () => (\n  <>\n    <TopNav\n      compact\n      left={<BackLink onClick={() => showToast(\"Would navigate back to /anomalies\")} />}\n    />\n    <Toaster />\n  </>\n);"
+        },
+        {
+          "id": "organisms-navigation-bars--page-title",
+          "name": "Page Title",
+          "snippet": "const PageTitle = () => <PageTitleBar title=\"Virtual Tags\" linkLabel=\"Learn about Virtual Tags\" />;"
+        },
+        {
+          "id": "organisms-navigation-bars--tabs-bar",
+          "name": "Tabs Bar",
+          "snippet": "const TabsBar = () => <InteractiveTabs />;"
+        },
+        {
+          "id": "organisms-navigation-bars--full-header",
+          "name": "Full Header",
+          "snippet": "const FullHeader = () => (\n  <div className=\"flex flex-col w-full\">\n    <TopNav />\n    <PageTitleBar title=\"Virtual Tags\" linkLabel=\"Learn about Virtual Tags\" />\n    <Tabs items={TABS} />\n    <Toaster />\n  </div>\n);"
+        }
+      ],
+      "import": "import { BackLink, PageTitleBar, Tabs, Toaster, TopNav } from \"finout-workshop\";"
+    },
+    "organisms-sidebar": {
+      "id": "organisms-sidebar",
+      "name": "Sidebar",
+      "path": "./src/components/sidebar/Sidebar.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Sidebar",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/sidebar/Sidebar.tsx",
+        "actualName": "Sidebar",
+        "exportName": "Sidebar",
+        "props": {
+          "activeItem": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Virtual tags\"",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "organisms-sidebar--virtual-tags-active",
+          "name": "Virtual Tags Active",
+          "snippet": "const VirtualTagsActive = () => <Sidebar activeItem=\"Virtual tags\" />;"
+        },
+        {
+          "id": "organisms-sidebar--overview-active",
+          "name": "Overview Active",
+          "snippet": "const OverviewActive = () => <Sidebar activeItem=\"Overview\" />;"
+        }
+      ],
+      "import": "import { Sidebar } from \"finout-workshop\";"
+    },
+    "organisms-list-table": {
+      "id": "organisms-list-table",
+      "name": "ListTable",
+      "path": "./src/components/table/Table.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n   5 | import { Avatar } from \"@/components/ui/Avatar\";\n   6 |\n>  7 | const meta = {\n     | ^\n   8 |   title: \"Organisms/List Table\",\n   9 |   parameters: {\n  10 |     layout: \"fullscreen\",\n\n./src/components/table/Table.stories.tsx:\nimport { useState } from \"react\";\nimport type { Meta, StoryObj } from \"@storybook/nextjs-vite\";\nimport { TableShell, HeaderCell, Cell, CellText, MenuCell, CheckboxCell } from \"./Table\";\nimport { FolderBadge, ProductBadge } from \"@/components/ui/Badge\";\nimport { Avatar } from \"@/components/ui/Avatar\";\n\nconst meta = {\n  title: \"Organisms/List Table\",\n  parameters: {\n    layout: \"fullscreen\",\n    docs: {\n      description: {\n        component:\n          \"List-screen table primitives — Figma \\\"Tables\\\", which models the table as COLUMNS, not rows: each column is a vertical flex of one HeaderCell (#f2f4f7, 54px, Helvetica Neue Medium 14, right divider) over its body Cells (54px, #f2f4f7 bottom border), all laid side by side inside the h-scrolling TableShell. CellText renders body text at the design's exact 21.57/33.898 size, and CheckboxCell / MenuCell are the fixed 48px end columns. This story composes them into the Virtual Tags list shape with three rows; the \\\"Modified date\\\" header is sortable — clicking it toggles the direction and flips the arrow. The full interactive version (rename, move to folder, delete with undo) lives in Screens/Virtual Tags.\",\n      },\n    },\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\ntype Row = {\n  id: string;\n  name: string;\n  folder?: string;\n  type: \"Virtual Tag\" | \"Relational Virtual Tag\";\n  createdBy: string;\n  created: string;\n  modified: string;\n};\n\nconst ROWS: Row[] = [\n  { id: \"vt-1\", name: \"ProfitPulse\", folder: \"Folder name\", type: \"Virtual Tag\", createdBy: \"CN\", created: \"Jan 15, 2023\", modified: \"Feb 14, 2024\" },\n  { id: \"vt-2\", name: \"RevenueRadar\", folder: \"Folder name\", type: \"Virtual Tag\", createdBy: \"CN\", created: \"Nov 8, 2022\", modified: \"Mar 3, 2024\" },\n  { id: \"vt-3\", name: \"MarketMetrics\", type: \"Relational Virtual Tag\", createdBy: \"FN\", created: \"Feb 14, 2025\", modified: \"Jun 15, 2024\" },\n];\n\n/** Virtual Tags list shape: checkbox | Name (flex) | Folder | Type | Created by | dates | menu. */\nfunction VirtualTagsTable() {\n  const [sortAsc, setSortAsc] = useState<boolean | null>(null);\n  const rows =\n    sortAsc === null\n      ? ROWS\n      : [...ROWS].sort((a, b) => (Date.parse(a.modified) - Date.parse(b.modified)) * (sortAsc ? 1 : -1));\n  return (\n    <TableShell>\n      {/* checkbox column */}\n      <div className=\"flex flex-col items-start w-[48px] shrink-0\">\n        <CheckboxCell header />\n        {rows.map((r) => (\n          <CheckboxCell key={r.id} />\n        ))}\n      </div>\n      {/* Name column (flex) */}\n      <div className=\"flex flex-col items-start flex-1 min-w-[160px]\">\n        <HeaderCell label=\"Name\" />\n        {rows.map((r) => (\n          <Cell key={r.id}>\n            <CellText>{r.name}</CellText>\n          </Cell>\n        ))}\n      </div>\n      {/* Folder column */}\n      <div className=\"flex flex-col items-start w-[160px] shrink-0\">\n        <HeaderCell label=\"Folder\" />\n        {rows.map((r) => (\n          <Cell key={r.id} className=\"px-[8px]\">\n            {r.folder && <FolderBadge label={r.folder} />}\n          </Cell>\n        ))}\n      </div>\n      {/* Type column */}\n      <div className=\"flex flex-col items-start w-[300px] shrink-0\">\n        <HeaderCell label=\"Type\" />\n        {rows.map((r) => (\n          <Cell key={r.id}>\n            <ProductBadge label={r.type} variant={r.type === \"Virtual Tag\" ? \"blue\" : \"violet\"} />\n          </Cell>\n        ))}\n      </div>\n      {/* Created by column */}\n      <div className=\"flex flex-col items-start w-[160px] shrink-0\">\n        <HeaderCell label=\"Created by\" />\n        {rows.map((r) => (\n          <Cell key={r.id}>\n            <Avatar initials={r.createdBy} />\n          </Cell>\n        ))}\n      </div>\n      {/* Creation date column */}\n      <div className=\"flex flex-col items-start w-[210px] shrink-0\">\n        <HeaderCell label=\"Creation date\" />\n        {rows.map((r) => (\n          <Cell key={r.id}>\n            <CellText>{r.created}</CellText>\n          </Cell>\n        ))}\n      </div>\n      {/* Modified date column — sortable */}\n      <div className=\"flex flex-col items-start w-[210px] shrink-0\">\n        <HeaderCell\n          label=\"Modified date\"\n          sortable\n          sortAsc={sortAsc === true}\n          onClick={() => setSortAsc((v) => (v === null ? false : !v))}\n        />\n        {rows.map((r) => (\n          <Cell key={r.id}>\n            <CellText>{r.modified}</CellText>\n          </Cell>\n        ))}\n      </div>\n      {/* row-menu column */}\n      <div className=\"flex flex-col items-start w-[48px] shrink-0\">\n        <HeaderCell />\n        {rows.map((r) => (\n          <MenuCell key={r.id} />\n        ))}\n      </div>\n    </TableShell>\n  );\n}\n\nexport const VirtualTagsShape: Story = {\n  render: () => (\n    <div className=\"bg-[#f9fafb] p-[24px]\">\n      <VirtualTagsTable />\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "organisms-list-table--virtual-tags-shape",
+          "name": "Virtual Tags Shape",
+          "snippet": "const VirtualTagsShape = () => (\n  <div className=\"bg-[#f9fafb] p-[24px]\">\n    <VirtualTagsTable />\n  </div>\n);"
+        }
+      ],
+      "import": "import {\n    Avatar,\n    Cell,\n    CellText,\n    CheckboxCell,\n    FolderBadge,\n    HeaderCell,\n    MenuCell,\n    ProductBadge,\n    TableShell,\n} from \"finout-workshop\";"
+    },
+    "organisms-folder-menu": {
+      "id": "organisms-folder-menu",
+      "name": "FolderMenu",
+      "path": "./src/components/ui/FolderMenu.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "FolderMenu",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/components/ui/FolderMenu.tsx",
+        "actualName": "FolderMenu",
+        "exportName": "FolderMenu",
+        "props": {
+          "folders": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "string"
+                }
+              ],
+              "raw": "string[]"
+            },
+            "description": ""
+          },
+          "onSelect": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(name: string) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "name"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "optional — called with the clicked folder name"
+          },
+          "onNewFolder": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "optional — called when \"New folder\" is clicked"
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "organisms-folder-menu--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FolderMenu\n    folders={FOLDERS}\n    onSelect={(name: string) => showToast(`Selected \"${name}\"`)}\n    onNewFolder={() => showToast(\"New folder created\")} />;"
+        }
+      ],
+      "import": "import { FolderMenu, Toaster } from \"finout-workshop\";"
+    },
+    "screens-anomalies": {
+      "id": "screens-anomalies",
+      "name": "AnomaliesScreen",
+      "path": "./src/screens/AnomaliesScreen.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "AnomaliesScreen",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/screens/AnomaliesScreen.tsx",
+        "actualName": "AnomaliesScreen",
+        "exportName": "AnomaliesScreen"
+      },
+      "stories": [
+        {
+          "id": "screens-anomalies--full",
+          "name": "Full",
+          "snippet": "const Full = () => (\n  <div style={{ height: \"960px\", display: \"flex\" }}>\n    <AnomaliesScreen />\n  </div>\n);"
+        }
+      ],
+      "import": "import { AnomaliesScreen } from \"finout-workshop\";"
+    },
+    "screens-create-anomaly-alert": {
+      "id": "screens-create-anomaly-alert",
+      "name": "CreateAnomalyScreen",
+      "path": "./src/screens/CreateAnomalyScreen.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "CreateAnomalyScreen",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/screens/CreateAnomalyScreen.tsx",
+        "actualName": "CreateAnomalyScreen",
+        "exportName": "CreateAnomalyScreen"
+      },
+      "stories": [
+        {
+          "id": "screens-create-anomaly-alert--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div style={{ height: \"960px\", display: \"flex\" }}>\n    <Suspense fallback={null}>\n      <CreateAnomalyScreen />\n    </Suspense>\n  </div>\n);"
+        }
+      ],
+      "import": "import { CreateAnomalyScreen } from \"finout-workshop\";\nimport { Suspense } from \"react\";"
+    },
+    "screens-overview": {
+      "id": "screens-overview",
+      "name": "HomeScreen",
+      "path": "./src/screens/HomeScreen.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "HomeScreen",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/screens/HomeScreen.tsx",
+        "actualName": "HomeScreen",
+        "exportName": "HomeScreen"
+      },
+      "stories": [
+        {
+          "id": "screens-overview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div style={{ height: \"960px\", display: \"flex\" }}>\n    <HomeScreen />\n  </div>\n);"
+        }
+      ],
+      "import": "import { HomeScreen } from \"finout-workshop\";"
+    },
+    "screens-megabill": {
+      "id": "screens-megabill",
+      "name": "MegaBillScreen",
+      "path": "./src/screens/MegaBillScreen.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "MegaBillScreen",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/screens/MegaBillScreen.tsx",
+        "actualName": "MegaBillScreen",
+        "exportName": "MegaBillScreen"
+      },
+      "stories": [
+        {
+          "id": "screens-megabill--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div style={{ height: \"960px\", display: \"flex\" }}>\n    <MegaBillScreen />\n  </div>\n);"
+        }
+      ],
+      "import": "import { MegaBillScreen } from \"finout-workshop\";"
+    },
+    "screens-virtual-tags": {
+      "id": "screens-virtual-tags",
+      "name": "VirtualTagsScreen",
+      "path": "./src/screens/VirtualTagsScreen.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "VirtualTagsScreen",
+        "definedInFile": "/Users/danielboaron/finout-workshop/src/screens/VirtualTagsScreen.tsx",
+        "actualName": "VirtualTagsScreen",
+        "exportName": "VirtualTagsScreen"
+      },
+      "stories": [
+        {
+          "id": "screens-virtual-tags--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div style={{ height: \"960px\", display: \"flex\" }}>\n    <VirtualTagsScreen />\n  </div>\n);"
+        }
+      ],
+      "import": "import { VirtualTagsScreen } from \"finout-workshop\";"
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 442
+  }
+}

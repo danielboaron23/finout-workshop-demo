@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-CsOFd3vK.js";import{o as t}from"./iframe-BNXSiZRh.js";import{i as n,n as r,r as i,t as a}from"./MegaBillToolbar-QBcxJqJ8.js";var o,s,c,l,u;function d(){return(d=e((()=>{o=t(),n(),r(),s={title:`Organisms/MegaBill Bars`,parameters:{layout:`fullscreen`,docs:{description:{component:`The two control bars that top the MegaBill screen — Figma nodes 1:13878 ("Top nav", 1463x68) and 1:13879 (toolbar row, 1439x70). MegaBillTopBar holds the Views select (saved views dropdown) plus Save/Clear link buttons that sit at 30% opacity until the view state is dirty; MegaBillToolbar carries the Filters / aggregation (Daily) / date-range chips, the Cost|Usage switcher, and the Display / X-Axis / Amortized Cost selects — every chip is a real Dropdown. Both bars are controllable via props (driven by MegaBillPageClient on the screen) and fall back to internal state when rendered standalone, as here.`}}}},c={render:()=>(0,o.jsx)(i,{})},l={render:()=>(0,o.jsx)(`div`,{className:`p-[16px]`,children:(0,o.jsx)(a,{})})},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  render: () => <MegaBillTopBar />
+}`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  render: () => <div className="p-[16px]">
+      <MegaBillToolbar />
+    </div>
+}`,...l.parameters?.docs?.source}}},u=[`TopBar`,`Toolbar`]})))()}d();export{l as Toolbar,c as TopBar,u as __namedExportsOrder,s as default};

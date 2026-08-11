@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-CsOFd3vK.js";import{o as t}from"./iframe-BNXSiZRh.js";import{i as n,n as r,r as i,t as a}from"./GreetingHeader-Dw034gAR.js";var o,s,c,l,u;function d(){return(d=e((()=>{o=t(),n(),r(),s={title:`Organisms/Home Header`,parameters:{layout:`fullscreen`,docs:{description:{component:`Header organisms of the Home overview screen — Figma "Home page" → top bar + greeting block. HomeTopBar is the slim 47px utility strip (currency + user menu, reproduced from the Figma export images). GreetingHeader greets the user and carries the persona switcher (FinOps / Engineer / Finance / Executive) whose selection is stored in the demo store and re-tailors the dashboard content below it. The KPI cards row that sits under this header is documented separately under Molecules/KPI Card.`}}}},c={render:()=>(0,o.jsx)(i,{})},l={render:()=>(0,o.jsx)(`div`,{className:`bg-white p-[24px]`,children:(0,o.jsx)(a,{})})},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  render: () => <HomeTopBar />
+}`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  render: () => <div className="bg-white p-[24px]">
+      <GreetingHeader />
+    </div>
+}`,...l.parameters?.docs?.source}}},u=[`TopBar`,`Greeting`]})))()}d();export{l as Greeting,c as TopBar,u as __namedExportsOrder,s as default};
